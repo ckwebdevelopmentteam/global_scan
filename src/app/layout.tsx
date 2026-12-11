@@ -14,7 +14,7 @@ const bodyFont = Inter({
 export const metadata: Metadata = {
   title: "Global Scans Malappuram | Clarity in every scan",
   description:
-    "Explore MRI, CT, USG (ultrasound), mammography, echocardiography (ECO) and digital X-ray at Dr Nisar’s Global Scans, Malappuram.",
+    "Explore MRI, CT, USG (ultrasound), mammography, echocardiography (ECHO) and digital X-ray at Dr Nisar’s Global Scans, Malappuram.",
   openGraph: {
     title: "Global Scans | Clarity in every scan. Confidence in every step.",
     description:

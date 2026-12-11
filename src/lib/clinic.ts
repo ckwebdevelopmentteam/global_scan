@@ -74,7 +74,7 @@ export const services: ScanService[] = [
   },
   {
     id: "echo",
-    name: "Echocardiography (ECO)",
+    name: "Echocardiography (ECHO)",
     category: "Heart health",
     tag: "Heart ultrasound",
     icon: "heart",

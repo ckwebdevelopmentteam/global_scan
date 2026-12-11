@@ -59,7 +59,7 @@ export function Hero() {
                   className={styles.pill}
                 >
                   <Icon className={styles.serviceIcon} size={24} strokeWidth={1.4} aria-hidden="true" />
-                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy (ECO)</> : service.name}</span>
+                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy (ECHO)</> : service.name}</span>
                   <ArrowRight className={styles.serviceArrow} size={14} strokeWidth={1.5} aria-hidden="true" />
                 </ActionButton>
                 );
