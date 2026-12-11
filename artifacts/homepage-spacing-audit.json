@@ -1,0 +1,91 @@
+{
+  "desktop": {
+    "horizontalOverflow": false,
+    "sections": [
+      {
+        "id": "services",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "quick-actions",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "technology",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "patient-resources",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "specialists",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "packages",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "patient-experiences",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "referrals",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "faq",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "contact",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      },
+      {
+        "id": "appointment",
+        "left": 112.5,
+        "right": 112.5,
+        "width": 1680
+      }
+    ],
+    "viewport": {
+      "height": 1080,
+      "scale": 1,
+      "width": 1920
+    }
+  },
+  "testedWidths": [
+    1920,
+    1440,
+    1024,
+    390
+  ],
+  "heroBaseline": {
+    "headingSize": "86px",
+    "headingWidth": 612.546875,
+    "height": 840,
+    "left": 14,
+    "width": 1877
+  }
+}

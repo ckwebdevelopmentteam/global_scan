@@ -1,0 +1,6 @@
+Mode: built-in imagegen enhancement, followed by Lanczos resampling to 7680 × 5120 and WebP encoding at quality 95.
+Original: user-provided 1200 × 800 scanning-room photograph.
+Enhanced intermediate: 1536 × 1024. Final asset is an upscale, not native 8K capture.
+
+Final prompt:
+Use case: identity-preserve. Asset type: high-resolution photographic website hero. Edit target: the supplied scan-room photo. Primary request: enhance and upscale this exact photograph toward an 8K-quality master, output the maximum supported landscape resolution, preserve original 3:2 aspect ratio. Improve fine detail and reduce compression artifacts with natural, restrained sharpening. Preserve the same woman's identity, facial features, expression, pose, hairstyle, white coat and body proportions. Preserve precisely the composition, camera view through the circular scanner, bed, room, red laser lines, blue-purple palette and lighting. Keep intentional optical depth-of-field and the blurred foreground scanner. No restyling, no new objects, no text, no watermark, no exaggerated skin smoothing, no halos. Change resolution and photographic clarity only.

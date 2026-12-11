@@ -1,0 +1,6 @@
+Mode: built-in imagegen, transparent background enabled.
+Final asset: public/images/global-scans-logo-transparent.png
+The website renders a white version over the dark hero for contrast.
+
+Final prompt:
+Use case: background-extraction. Edit target: the supplied Dr. Nisar’s GLOBAL SCANS & DIAGNOSTIC CENTRE logo. Remove only the flat white background so the logo has a truly transparent alpha background. Preserve the exact original circular gold and charcoal monogram, every stroke, letter, spelling, typography, spacing, proportions, and original gold/charcoal colors. Remove white background inside the circular mark and between letters too. Do not redraw, redesign, relight, add a shadow, add an outline, or change any text. Output a clean transparent PNG with the same square composition, crisp antialiased logo edges, no white tile.

@@ -1,0 +1,7 @@
+.icon { position: relative; display: inline-grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border: 1px solid #e3d4b9; border-radius: 19px; color: #745629; background: linear-gradient(145deg, #fffdf7, #eee1c9); box-shadow: inset 0 1px 0 #fff, 0 6px 14px #674d1f08; }
+.accent { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 23px; height: 23px; border: 3px solid #f1f4eb; border-radius: 8px; background: #745629; color: #fffdf7; }
+@media (max-width: 700px) {
+  .icon { width: 48px; height: 48px; border-radius: 15px; }
+  .icon > svg { width: 29px; height: 29px; }
+  .accent { width: 20px; height: 20px; border-radius: 7px; }
+}

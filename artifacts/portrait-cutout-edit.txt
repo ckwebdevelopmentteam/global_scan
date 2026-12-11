@@ -1,0 +1,6 @@
+Mode: built-in imagegen; background-extraction; transparent_background=true.
+Source: public/images/care.webp
+Final asset: public/images/care-transparent.webp (lossless WebP, generated alpha preserved).
+
+Final prompt:
+Use case: background-extraction. STRICT PHOTO SEGMENTATION ONLY. Edit target: original supplied photograph. Remove all the clinic equipment and room behind the man, replacing ONLY those background pixels with real transparent alpha. Keep the man exactly as photographed, including his face, cap, beard, arms, hands and complete visible scrub top. Do NOT redraw, reconstruct, enhance, retouch, sharpen, change resolution, or reimagine the subject. Preserve the original low-resolution photographic texture. In particular, do not rewrite or invent the small embroidered name or other text on his shirt: keep those original pixels, even if the text remains blurry. Preserve the original bottom crop and original proportions. The whole man from cap to bottom of shirt remains opaque; all other areas become transparent. Clean natural silhouette, no backdrop, no added shadow, no glow, no border. The sole allowed change is a transparent background.

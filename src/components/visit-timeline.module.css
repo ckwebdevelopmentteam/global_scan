@@ -1,0 +1,25 @@
+.animation { padding-block: 15px 2px; }
+.track { width: 94%; margin-inline: auto; height: 24px; }
+.track [data-slot="timeline-item"] { flex: 1; margin: 0; padding: 0; }
+.track [data-slot="timeline-item"]:last-child { flex: 0; }
+.track [data-slot="timeline-header"] { position: relative; height: 24px; }
+.track [data-slot="timeline-indicator"] { top: 12px; left: 0; width: 16px; height: 16px; translate: none !important; transform: translate(-50%,-50%); border: 2px solid #b9bdac; background: #f5f3eb; transition: border-color .45s, box-shadow .45s; }
+.track [data-completed] [data-slot="timeline-indicator"] { border-color: var(--brand-brown); box-shadow: 0 0 0 4px #674d1f08; }
+.track [data-slot="timeline-separator"] { top: 12px; left: 11px; width: calc(100% - 22px); height: 2px; translate: none !important; transform: translateY(-50%); background: #dcd8ca; overflow: hidden; }
+.track [data-slot="timeline-separator"]::after { content: ""; position: absolute; inset: 0; background: var(--brand-brown); transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
+.track [data-slot="timeline-item"]:has(+ [data-completed]) [data-slot="timeline-separator"]::after { transform: scaleX(1); }
+.track [data-slot="timeline-item"]:last-child [data-slot="timeline-separator"] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .track [data-slot="timeline-indicator"], .track [data-slot="timeline-separator"]::after { transition: none; }
+}
+
+/* Match the four text columns, including their inner padding. */
+@media (min-width: 801px) {
+  .track { width: 100%; margin-inline: 0; }
+  .track [data-slot="timeline-item"]:last-child { flex: 1; }
+  .track [data-slot="timeline-item"]:not(:first-child) [data-slot="timeline-indicator"] { left: var(--step-inset); }
+  .track [data-slot="timeline-item"]:first-child [data-slot="timeline-separator"] { width: calc(100% + var(--step-inset) - 22px); }
+  .track [data-slot="timeline-item"]:not(:first-child) [data-slot="timeline-separator"] { left: calc(var(--step-inset) + 11px); }
+  .track [data-slot="timeline-item"]:last-child [data-slot="timeline-separator"] { display: block; width: calc(100% - var(--step-inset) - 11px); }
+  .track [data-slot="timeline-item"][data-completed]:last-child [data-slot="timeline-separator"]::after { transform: scaleX(1); }
+}

@@ -1,0 +1,32 @@
+/*
+From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/chilly-newt-81
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+*/
+
+.button.button {
+  --sweep-shadow: 4px 5px 12px #161a1566, -2px -2px 7px #41473d33;
+  width: max-content;
+  min-width: 145px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  color: var(--brand-brown);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  padding: 0 14px 0 8px;
+  transition-duration: .5s;
+}
+
+.icon { width: 25px; height: 25px; flex-shrink: 0; fill: currentColor; transition-duration: 1.5s; }
+.button:hover { transition-duration: .5s; }
+.button:active { transform: scale(.97); transition-duration: .2s; }
+.button:hover .icon { transform: rotate(250deg); transition-duration: 1.5s; }
+.button:focus-visible { outline: 2px solid #e9dfc5; outline-offset: 5px; }

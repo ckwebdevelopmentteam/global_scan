@@ -1,0 +1,11 @@
+Mode: built-in image_gen, edits using the original CT and ultrasound images.
+
+CT prompt:
+Edit this image for a healthcare website card. Show ONLY the CT scanning equipment and empty scanning room, no people anywhere. Remove the radiographer in foreground and patient on bed, reconstructing the empty table and equipment. Reframe to feature the CT gantry and empty patient table clearly as main subject with control equipment secondary. Preserve the equipment's design and neutral real clinical appearance from reference, no invented brand labels, no text, no logos. Clean photorealistic professional equipment photograph, landscape 3:2, sharp high resolution. This is an illustrative edit of existing photography, not a facility redesign.
+
+Ultrasound prompt:
+Edit this image for a healthcare website card. Show ONLY the ultrasound machine and probes, no people, no patient, no hands or arms, no human body parts. Remove both people and reconstruct a clean neutral clinical background. Frame the ultrasound cart as the main subject, with its monitor, control panel and probe holders visible. Preserve its actual design from the reference, neutral gray and white equipment, clean professional lighting. Photorealistic landscape 3:2 high resolution equipment photography. No text, logos, watermarks or invented brand names. This is an illustrative edit of existing photography, not a facility redesign.
+
+Saved assets:
+public/images/facility-ct-equipment.png
+public/images/facility-ultrasound-equipment.png

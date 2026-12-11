@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="480" viewBox="0 0 1920 480" fill="none">
+  <defs>
+    <linearGradient id="base" x1="960" y1="0" x2="960" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".8"/>
+      <stop offset=".6" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#909090" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#e5e5e5" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="0" cy="0" r="1" gradientTransform="translate(670 210) scale(1100 490)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1920v480H0z"/>
+  <path fill="url(#fold)" d="M-140 560 450-180H960z"/>
+  <path fill="url(#light)" d="M-140 560 960-180h580z"/>
+  <path fill="url(#fold)" d="M-140 560 1540-180h520v135z"/>
+  <path fill="url(#light)" d="M-140 560 2060-45v180z"/>
+  <path fill="url(#fold)" d="M-140 560 2060 135v180z"/>
+  <path fill="url(#light)" d="M-140 560 2060 315v245z"/>
+  <path fill="url(#wash)" d="M0 0h1920v480H0z"/>
+</svg>

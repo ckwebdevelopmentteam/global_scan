@@ -1,0 +1,41 @@
+/*
+From Uiverse.io by xueyuantan - https://uiverse.io/xueyuantan/rotten-pig-19
+MIT License, Copyright (c) xueyuantan (????)
+*/
+
+.sweep {
+  width: var(--sweep-width, 9em);
+  height: var(--sweep-height, 3em);
+  padding: 0;
+  border-radius: var(--sweep-radius, 30em);
+  font-size: var(--sweep-font-size, 15px);
+  font-family: inherit;
+  font-weight: 400;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  cursor: pointer;
+  color: var(--brand-brown);
+  background: var(--sweep-background, #f2eee4);
+  box-shadow: var(--sweep-shadow, 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff);
+}
+
+.sweep::before {
+  content: "";
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: linear-gradient(to right, #d8c69d 0%, #b6c6a7 100%);
+  transition: .5s ease;
+  display: block;
+  z-index: -1;
+}
+
+.sweep:hover::before,
+.sweep:focus-visible::before {
+  width: 100%;
+}

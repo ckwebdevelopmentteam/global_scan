@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="480" viewBox="0 0 1920 480" fill="none">
+  <defs>
+    <pattern id="puzzle" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M0 0H17C20 0 20 3 18 5C12 13 36 13 30 5C28 3 28 0 31 0H65C68 0 68 3 66 5C60 13 84 13 78 5C76 3 76 0 79 0H96M0 48H17C20 48 20 45 18 43C12 35 36 35 30 43C28 45 28 48 31 48H65C68 48 68 45 66 43C60 35 84 35 78 43C76 45 76 48 79 48H96M0 0V17C0 20 3 20 5 18C13 12 13 36 5 30C3 28 0 28 0 31V65C0 68 3 68 5 66C13 60 13 84 5 78C3 76 0 76 0 79V96M48 0V17C48 20 45 20 43 18C35 12 35 36 43 30C45 28 48 28 48 31V65C48 68 45 68 43 66C35 60 35 84 43 78C45 76 48 76 48 79V96" stroke="#674d1f" stroke-opacity=".13" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="base" x2="1" y2=".3">
+      <stop stop-color="#f1ebdd"/>
+      <stop offset="1" stop-color="#faf9f5"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity=".8"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <mask id="patternFade"><path fill="url(#fade)" d="M0 0h1920v480H0z"/></mask>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1920v480H0z"/>
+  <path fill="url(#puzzle)" mask="url(#patternFade)" d="M0 0h1920v480H0z"/>
+</svg>

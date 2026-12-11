@@ -1,0 +1,28 @@
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { clinic } from "@/lib/clinic";
+import { LocationMap } from "./location-map";
+import styles from "./location-section.module.css";
+
+export function LocationSection() {
+  return (
+    <section className={styles.section} id="contact" aria-labelledby="location-title">
+      <div className="shell">
+        <div className={styles.sectionLabel}><span><i aria-hidden="true" /> COME FIND US</span><span>GLOBAL SCANS / MALAPPURAM</span></div>
+        <div className={styles.locationGrid}>
+          <div className={styles.addressCard}>
+            <div className={styles.addressTop}><span>YOUR VISIT STARTS HERE</span><MapPin size={20} strokeWidth={1.3} aria-hidden="true" /></div>
+            <h2 id="location-title">We’re here.<br /><span>In Malappuram.</span></h2>
+            <div className={styles.address}><strong>Second Floor, Medimall</strong><address>Valiyavaramba Road, Down Hill P.O,<br />Malappuram, Kerala 676519</address></div>
+            <a data-site-button className={styles.directions} href={clinic.maps} target="_blank" rel="noreferrer">Get directions <span><ArrowUpRight size={20} strokeWidth={1.4} aria-hidden="true" /></span></a>
+          </div>
+          <LocationMap />
+        </div>
+        <div className={styles.contactGrid}>
+          <a className={styles.contactCard} href={clinic.telephone}><span className={styles.contactIcon}><Phone size={18} strokeWidth={1.4} aria-hidden="true" /></span><div><span>GIVE US A CALL</span><strong>{clinic.phone}</strong></div><ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className={styles.contactCard} href={`mailto:${clinic.email}`}><span className={styles.contactIcon}><Mail size={18} strokeWidth={1.4} aria-hidden="true" /></span><div><span>DROP US A NOTE</span><strong>{clinic.email}</strong></div><ArrowUpRight size={17} aria-hidden="true" /></a>
+          <div className={styles.hoursCard}><Clock3 size={19} strokeWidth={1.4} aria-hidden="true" /><div><span>PLAN YOUR VISIT</span><p>Hours to be confirmed.<br /><a href={clinic.telephone}>Call for scan availability <ArrowUpRight size={12} aria-hidden="true" /></a></p></div></div>
+        </div>
+      </div>
+    </section>
+  );
+}

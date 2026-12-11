@@ -1,0 +1,25 @@
+/*
+From Uiverse.io by alexmaracinaru - https://uiverse.io/alexmaracinaru/perfect-panda-77
+MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru)
+*/
+
+.arrowMotion.arrowMotion {
+  transition: background-color .2s, transform .2s;
+}
+
+.arrowMotion svg {
+  transition: transform .3s ease-in-out;
+}
+
+.arrowMotion:hover svg {
+  transform: translateX(5px);
+}
+
+.arrowMotion.arrowMotion:active {
+  transform: scale(.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrowMotion.arrowMotion, .arrowMotion svg { transition: none; }
+  .arrowMotion:hover svg, .arrowMotion.arrowMotion:active { transform: none; }
+}

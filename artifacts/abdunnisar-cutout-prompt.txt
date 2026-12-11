@@ -1,0 +1,5 @@
+Mode: built-in image_gen, transparent background edit.
+Input: public/images/doctors/abdunnisar.webp
+Output: public/images/doctors/abdunnisar-cutout.png
+
+Remove the background from this portrait. Output a genuinely transparent PNG cutout of the SAME real man from head to waist wearing his mint green blazer and white shirt. Preserve his exact face, facial expression, hair, skin tone, beard, body pose, clothing, proportions, and photographic detail without beautifying or changing identity. Remove the gray photo backdrop, chair, white outer margins, and all printed text below the photograph. Keep the full head, both shoulders and visible blazer torso, with clean natural hair edges and minimal transparent margin. No new background, no border, no caption, no extra objects. The website already has his name and description as HTML, so only the portrait cutout is needed.

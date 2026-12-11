@@ -1,0 +1,80 @@
+.section {
+  padding: 52px 28px;
+  background: var(--brand-brown);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: start;
+  gap: clamp(40px, 5vw, 72px);
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+.eyebrow { display: block; margin-bottom: 14px; color: #bdc6b4; font-size: 10px; letter-spacing: .15em; line-height: 1.7; }
+.message h2 { color: #fffdf7; font-size: clamp(36px, 3.6vw, 50px); font-weight: 550; letter-spacing: -.045em; line-height: 1.12; }
+.message h2 span { color: #d8c69d; }
+.guidance { padding-top: 31px; }
+.guidance p { max-width: 490px; color: #d0d5c9; font-size: 15px; line-height: 1.8; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.action {
+  --sweep-width: 126px;
+  --sweep-height: 40px;
+  --sweep-radius: 8px;
+  --sweep-font-size: 13px;
+  --sweep-background: #fff;
+  --sweep-shadow: 4px 5px 12px #161a1566, -2px -2px 7px #41473d33;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+.action:active { transform: scale(.97); }
+.action svg { flex-shrink: 0; width: 14px; height: 14px; }
+.action:focus-visible, .pricing:focus-visible { outline: 2px solid #e9dfc5; outline-offset: 5px; }
+.pricing { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 0 0 4px; border: 0; border-bottom: 1px solid #d8c69d50; background: transparent; color: #ded3b7; font-size: 11px; transition: color .2s; }
+.pricing:hover { color: #fffdf7; }
+
+@media (max-width: 899px) {
+  .section { padding: 48px 24px; }
+  .layout { gap: 35px; }
+  .message h2 { font-size: 38px; }
+  .guidance p { font-size: 13px; }
+  .actions { gap: 14px; }
+}
+
+@media (max-width: 699px) {
+  .section { padding: 42px 24px; }
+  .layout { grid-template-columns: 1fr; gap: 22px; max-width: 520px; }
+  .eyebrow { font-size: 9px; margin-bottom: 15px; }
+  .message h2 { font-size: clamp(36px, 8vw, 44px); }
+  .guidance { padding-top: 0; }
+  .guidance p { font-size: 14px; }
+}
+
+@media (max-width: 359px) {
+  .section { padding-inline: 18px; }
+  .actions { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing { transition: none; }
+}
+
+.section { padding-inline: 0; }
+.layout { width: var(--content-width); max-width: none; }
+.eyebrow { font-size: var(--content-label); }
+.message h2 { font-size: var(--content-heading); }
+.guidance p { font-size: var(--content-body); max-width: 58ch; }
+.pricing { font-size: var(--content-small); }
+.action { --sweep-height: 46px; --sweep-font-size: 14px; --sweep-width: 145px; }
