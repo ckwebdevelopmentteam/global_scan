@@ -25,17 +25,19 @@
   margin-top: 20px;
 }
 
-.action {
-  --sweep-width: 126px;
-  --sweep-height: 40px;
+.action.action {
+  --sweep-width: max-content;
+  --sweep-height: 46px;
   --sweep-radius: 8px;
-  --sweep-font-size: 13px;
+  --sweep-font-size: 14px;
   --sweep-background: #fff;
   --sweep-shadow: 4px 5px 12px #161a1566, -2px -2px 7px #41473d33;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
+  padding-inline: 20px;
+  white-space: nowrap;
   flex-shrink: 0;
   transition: transform .2s;
 }
@@ -77,4 +79,3 @@
 .message h2 { font-size: var(--content-heading); }
 .guidance p { font-size: var(--content-body); max-width: 58ch; }
 .pricing { font-size: var(--content-small); }
-.action { --sweep-height: 46px; --sweep-font-size: 14px; --sweep-width: 145px; }
