@@ -28,7 +28,7 @@ The current design uses self-hosted Inter typography, white and cool off-white s
 
 ## Homepage and conversion strategy
 
-The homepage includes the hero, quick patient actions, verified equipment information, diagnostic services, interactive technology showcase, care principles, a four-step patient journey, specialist profile preview, screening package previews, patient review placeholder, clinician referrals, FAQs, location, final booking CTA, and structured footer. Mobile visitors have persistent Call, WhatsApp, and Book a Scan actions.
+The homepage includes the hero, quick patient actions, verified equipment information, diagnostic services, interactive technology showcase, care principles, a four-step patient journey, specialist profile preview, screening package previews, patient review placeholder, clinician referrals, FAQs, location, final booking CTA, and structured footer. Mobile visitors have persistent Call, WhatsApp, and Book an Appointment actions.
 
 Booking asks only for a scan choice and an optional date. Browser date validation prevents past dates. The selected scan and date are passed to WhatsApp when the visitor chooses to continue; the visitor then decides whether to send the prepared message. Availability, pricing, and preparation are confirmed by clinic staff. No appointment database, patient accounts, payment flow, or report portal is connected.
 

@@ -18,7 +18,7 @@ export function PageCTA({ title = "A clearer picture starts with a conversation.
   return (
     <section className={`${styles.wrap} ${styles.cta} ${branded ? styles.ctaBranded : ""}`}>
       <Reveal><ScanLine size={32} strokeWidth={1.2} /><p className={styles.kicker}>HERE WHEN YOU NEED US</p><h2>{title}</h2><p>{description}</p></Reveal>
-      <div className={styles.ctaActions}><ActionButton className={styles.primary} variant={branded ? "default" : "raised"}>Book a scan</ActionButton><a className={styles.lightLink} href={clinic.telephone}>Call {clinic.phone}</a></div>
+      <div className={styles.ctaActions}><ActionButton className={styles.primary} variant={branded ? "default" : "raised"}>Book an appointment</ActionButton><a className={styles.lightLink} href={clinic.telephone}>Call {clinic.phone}</a></div>
     </section>
   );
 }

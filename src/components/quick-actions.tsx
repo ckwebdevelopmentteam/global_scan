@@ -9,14 +9,14 @@ export function QuickActions() {
       <div className={styles.layout}>
         <div className={styles.message}>
           <span className={styles.eyebrow}>YOUR VISIT STARTS HERE</span>
-          <h2 id="quick-actions-title">Book your scan.<br /><span>Plan your visit.</span></h2>
+          <h2 id="quick-actions-title">Book your appointment.<br /><span>Plan your visit.</span></h2>
           <ActionButton action="pricing" className={styles.pricing}>Explore scans & pricing <ArrowRight size={16} aria-hidden="true" /></ActionButton>
         </div>
         <div className={styles.guidance}>
-          <p>Book your scan with our team and confirm how to prepare. Find directions to our centre in Malappuram.</p>
+          <p>Book your appointment with our team and confirm how to prepare. Find directions to our centre in Malappuram.</p>
           <div className={styles.actions}>
             <ActionButton className={styles.action} variant="sweep">
-              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Book a scan
+              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Book an appointment
             </ActionButton>
             <CompassButton href="#contact">Get directions</CompassButton>
           </div>

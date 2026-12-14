@@ -9,7 +9,7 @@ export function RippleBookingButton({ className = "" }: { className?: string }) 
   return (
     <ActionButton className={`${styles.button} ${className}`}>
       <i className={styles.animation} aria-hidden="true" />
-      Book a scan
+      Book an appointment
       <i className={styles.animation} aria-hidden="true" />
     </ActionButton>
   );

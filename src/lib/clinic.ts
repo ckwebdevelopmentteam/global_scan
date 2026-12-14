@@ -105,7 +105,7 @@ export const faqs = [
       "The price depends on your examination and referral. The price list is awaiting clinic confirmation. Call our team to ask for a quote and clarify what is included before you book.",
   },
   {
-    question: "How do I book a scan?",
+    question: "How do I book an appointment?",
     answer:
       "Choose your scan and send an appointment enquiry on WhatsApp, or call +91 9745 20 10 05. The clinic team will confirm availability, the cost, and any preparation before your visit. Your appointment is confirmed only after the team responds.",
   },

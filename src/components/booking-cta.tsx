@@ -14,7 +14,7 @@ export function BookingCta() {
             <p>Expert imaging. Thoughtful care.<br />Let’s take your next step, together.</p>
           </div>
           <div className={styles.actions}>
-            <ActionButton className={styles.book} variant="default">Book a scan <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></ActionButton>
+            <ActionButton className={styles.book} variant="default">Book an appointment <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></ActionButton>
             <span className={styles.or}>Prefer a conversation?</span>
             <a className={styles.call} href={clinic.telephone}><Phone size={14} strokeWidth={1.5} aria-hidden="true" />{clinic.phone}</a>
           </div>

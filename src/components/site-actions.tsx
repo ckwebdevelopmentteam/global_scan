@@ -155,7 +155,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   </div></div>
                   <LayoutGroup id="booking-type">
                     <div className="booking-tabs" role="group" aria-label="Booking type">
-                      {[{ value: "scan", text: "Book a scan" }, { value: "appointment", text: "Doctor appointment" }].map((option) => (
+                      {[{ value: "scan", text: "Book an appointment" }, { value: "appointment", text: "Doctor appointment" }].map((option) => (
                         <Tab key={option.value} text={option.text} selected={bookingType === option.value} setSelected={() => setBookingType(option.value)} className="booking-tab" />
                       ))}
                     </div>
