@@ -14,7 +14,7 @@ export function handleHomeNavigation(event: MouseEvent<HTMLAnchorElement>) {
   }
 
   event.preventDefault();
-  window.history.replaceState(window.history.state, "", "/#home");
+  window.history.replaceState(window.history.state, "", "/");
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   window.dispatchEvent(new Event("global-scan:home"));
 }

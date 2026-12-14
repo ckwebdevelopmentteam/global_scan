@@ -14,7 +14,7 @@ import doctorsStyles from "@/components/doctors.module.css";
 
 export const metadata: Metadata = {
   title: "About Us | Dr Nisar’s Global Scans",
-  description: "Get to know Dr Nisar’s Global Scans & Diagnostic Centre in Malappuram, where diagnostic imaging and personal care come together.",
+  description: "Get to know Dr Nisar’s Global Scans & Diagnostic Centre in Malappuram, where diagnostic imaging, interventional radiology and personal care come together.",
 };
 
 const commitments = [
@@ -34,13 +34,13 @@ export default function AboutPage() {
   return (
     <>
       <section className={`${common.wrap} ${doctorsStyles.hero}`}>
-        <Reveal><nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/#home">Home</Link><span>/</span><span>About</span></nav><p className={doctorsStyles.eyebrow}>SERVING MALAPPURAM SINCE 2018</p><h1>The First Complete<br /><span>Diagnostic &amp; Interventional Radiology</span><br />Centre in Malappuram</h1><p className={doctorsStyles.heroDescription}>Founded in 2018, Dr Nisar’s Global Scans & Diagnostic Centre brings diagnostic imaging and interventional radiology together with a personal approach to care.</p><div className={doctorsStyles.heroActions}><Link data-site-button href="#our-doctors" className={common.primary}>Meet our doctors <ArrowUpRight size={17} aria-hidden="true" /></Link><span>Expertise. Compassion. Clarity.</span></div></Reveal>
+        <Reveal><nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>About</span></nav><p className={doctorsStyles.eyebrow}>SERVING MALAPPURAM SINCE 2018</p><h1>The First Complete<br /><span>Diagnostic &amp; Interventional Radiology</span><br />Centre in Malappuram</h1><p className={doctorsStyles.heroDescription}>Founded in 2018, Dr Nisar’s Global Scans & Diagnostic Centre brings diagnostic imaging and interventional radiology together with a personal approach to care.</p><div className={doctorsStyles.heroActions}><Link data-site-button href="#our-doctors" className={common.primary}>Meet our doctors <ArrowUpRight size={17} aria-hidden="true" /></Link><span>Expertise. Compassion. Clarity.</span></div></Reveal>
         <Reveal delay={.12} className={doctorsStyles.heroVisual}><div className={doctorsStyles.heroPortrait}><Image src="/images/doctors/abdunnisar-cutout.png" alt="Dr. Abdunnisar M" fill loading="eager" sizes="(max-width: 700px) 100vw, 40vw" /></div><div className={doctorsStyles.heroCaption}><span>THE PEOPLE BEHIND YOUR CARE</span><strong>Dr. Abdunnisar M</strong><p>Senior Consultant · Vascular &amp; Interventional Radiology</p></div></Reveal>
       </section>
       <section className={doctorsStyles.section} id="our-doctors" aria-labelledby="doctors-title">
         <div className={common.wrap}>
           <Reveal className={doctorsStyles.intro}><div><p className={doctorsStyles.eyebrow}>OUR DOCTORS</p><h2 id="doctors-title">Expertise you can turn to.<br /><span>People you can talk to.</span></h2></div><p>Meet the radiology team at Global Scans. Get to know the doctors and speak with our team to discuss an appointment.</p></Reveal>
-          <div className={doctorsStyles.grid}>{doctors.map((doctor) => <article className={doctorsStyles.card} key={doctor.image}><div className={doctorsStyles.portrait}><Image src={`/images/doctors/${doctor.image}-portrait.svg`} alt={doctor.name} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" /></div><div className={doctorsStyles.profile}><p className={doctorsStyles.role}>{doctor.role}</p><h3>{doctor.name}</h3><p className={doctorsStyles.qualifications}>{doctor.qualifications}</p><p className={doctorsStyles.speciality}>{doctor.speciality}</p><ActionButton doctor={doctor.name} className={doctorsStyles.book} label={`Enquire about an appointment with ${doctor.name}`}>Book an appointment <ArrowUpRight size={17} aria-hidden="true" /></ActionButton></div></article>)}</div>
+          <div className={doctorsStyles.grid}>{doctors.map((doctor) => <article className={doctorsStyles.card} key={doctor.image}><div className={doctorsStyles.portrait}><Image src={`/images/doctors/${doctor.image}-portrait.svg`} alt={doctor.name} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" /></div><div className={doctorsStyles.profile}><p className={doctorsStyles.role}>{doctor.role}</p><h3>{doctor.name}</h3><p className={doctorsStyles.qualifications}>{doctor.qualifications}</p><p className={doctorsStyles.speciality}>{doctor.speciality}</p><ActionButton doctor={doctor.name} className={doctorsStyles.book} label={`Book Your Consultation with ${doctor.name}`}>Book Your Consultation <ArrowUpRight size={17} aria-hidden="true" /></ActionButton></div></article>)}</div>
           <p className={doctorsStyles.note}>Contact our team to confirm doctor availability and the appointment appropriate to your referral.</p>
         </div>
       </section>

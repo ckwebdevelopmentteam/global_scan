@@ -18,7 +18,7 @@ The current design uses self-hosted Inter typography, white and cool off-white s
 - `src/app/page.tsx`: homepage sections and patient journey.
 - `src/app/globals.css`: design tokens, responsive layouts, and Tailwind import.
 - `src/components/header.tsx`: desktop and mobile navigation.
-- `src/components/service-explorer.tsx`: editorial bento grid with scan-specific booking actions.
+- `src/components/service-explorer.tsx`: interactive service explorer with service-specific Get an Appointment actions.
 - `src/components/site-actions.tsx`: shared accessible dialogs for booking, pricing, reports, packages, and privacy.
 - `src/components/technology.tsx`: interactive scanner hotspots and descriptions.
 - `src/components/location-map.tsx`: clinic photograph and click-to-load Google Maps embed.
@@ -28,7 +28,7 @@ The current design uses self-hosted Inter typography, white and cool off-white s
 
 ## Homepage and conversion strategy
 
-The homepage includes the hero, quick patient actions, verified equipment information, diagnostic services, interactive technology showcase, care principles, a four-step patient journey, specialist profile preview, screening package previews, patient review placeholder, clinician referrals, FAQs, location, final booking CTA, and structured footer. Mobile visitors have persistent Call, WhatsApp, and Book an Appointment actions.
+The homepage includes the hero, quick patient actions, verified equipment information, diagnostic services, interactive technology showcase, care principles, a four-step patient journey, specialist profile preview, screening package previews, patient review placeholder, clinician referrals, FAQs, location, final booking CTA, and structured footer. Mobile visitors have persistent Call, WhatsApp, and Schedule a Visit actions.
 
 Booking asks only for a scan choice and an optional date. Browser date validation prevents past dates. The selected scan and date are passed to WhatsApp when the visitor chooses to continue; the visitor then decides whether to send the prepared message. Availability, pricing, and preparation are confirmed by clinic staff. No appointment database, patient accounts, payment flow, or report portal is connected.
 

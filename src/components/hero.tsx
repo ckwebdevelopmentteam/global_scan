@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Bone, Brain, CircleDot, HeartPulse
 import { HeroIllustrations } from "./hero-illustrations";
 import { HeroBackdrop } from "./hero-backdrop";
 import { ActionButton } from "./site-actions";
+import { Button } from "./button";
 import { services } from "@/lib/clinic";
 import styles from "./hero.module.css";
 import buttonMotion from "./arrow-button-motion.module.css";
@@ -43,11 +44,11 @@ export function Hero() {
             A clearer picture of your health. MRI, CT and diagnostic care,
             with you at the centre.
           </p>
-          <ActionButton className={`${styles.book} ${buttonMotion.arrowMotion}`}>
-            Book an appointment
+          <Button href="#services" variant="default" className={`${styles.book} ${buttonMotion.arrowMotion}`}>
+            Explore Our Services
             <span aria-hidden="true"><ArrowRight size={19} /></span>
-          </ActionButton>
-          <div className={styles.services} aria-label="Book a diagnostic service">
+          </Button>
+          <div className={styles.services} aria-label="Schedule a diagnostic visit">
             <span className={styles.servicesLabel}>Our diagnostic services</span>
             <div className={styles.pills}>
               {services.map((service) => {
@@ -56,7 +57,7 @@ export function Hero() {
                 <ActionButton
                   key={service.id}
                   scan={service.name}
-                  label={`Book ${service.name}`}
+                  label={`Get an Appointment for ${service.name}`}
                   className={styles.pill}
                 >
                   <Icon className={styles.serviceIcon} size={24} strokeWidth={1.4} aria-hidden="true" />

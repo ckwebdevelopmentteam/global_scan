@@ -24,11 +24,11 @@ export default function ServicesPage() {
   return (
     <>
       <section className={`${common.wrap} ${styles.serviceLead}`}>
-        <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/#home">Home</Link><span>/</span><span>Services</span></nav>
+        <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Services</span></nav>
         <div className={styles.serviceLeadGrid}>
           <Reveal>
             <p className={styles.label}>THE SERVICE DIRECTORY</p>
-            <h1 className={styles.title}>Find your scan.<br /><span>See your next step.</span></h1>
+            <h1 className={styles.title}>Explore our services.<br /><span>Plan your next step.</span></h1>
             <p className={styles.body}>Explore our diagnostic services, find the examination on your referral, and start a conversation with our team.</p>
           </Reveal>
           <Reveal className={styles.serviceNote} delay={.1}>

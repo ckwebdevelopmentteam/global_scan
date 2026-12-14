@@ -12,13 +12,13 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Global Scans Malappuram | Clarity in every scan",
+  title: "Global Scans | Diagnostic & Interventional Radiology, Malappuram",
   description:
-    "Explore MRI, CT, USG (ultrasound), mammography, echocardiography (ECHO) and digital X-ray at Dr Nisar’s Global Scans, Malappuram.",
+    "The First Complete Diagnostic & Interventional Radiology Centre in Malappuram. Explore our services and schedule a visit at Dr Nisar’s Global Scans.",
   openGraph: {
-    title: "Global Scans | Clarity in every scan. Confidence in every step.",
+    title: "Global Scans | Diagnostic & Interventional Radiology, Malappuram",
     description:
-      "Precision imaging and a more human experience in Malappuram, Kerala.",
+      "The First Complete Diagnostic & Interventional Radiology Centre in Malappuram. Explore our services and schedule a visit.",
     siteName: "Dr Nisar’s Global Scans",
     locale: "en_IN",
     type: "website",

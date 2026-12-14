@@ -21,6 +21,9 @@ export function SmoothScroll() {
     window.addEventListener("global-scan:home", home);
     const frame = requestAnimationFrame(() => {
       const id = decodeURIComponent(window.location.hash.slice(1));
+      if (pathname === "/" && id === "home") {
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+      }
       const target = id ? document.getElementById(id) : null;
       lenis.scrollTo(target ?? 0, { immediate: true, force: true });
     });

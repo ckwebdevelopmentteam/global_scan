@@ -33,8 +33,8 @@ export const services: ScanService[] = [
     description: "Detailed imaging. A more informed next step.",
     detail:
       "Detailed imaging with our 1.5 Tesla MRI system, supported by a team that puts your comfort first.",
-    image: "/images/scanner-room.webp",
-    alt: "MRI scanner in the Global Scans clinic",
+    image: "/images/mri-brain-scans.png",
+    alt: "MRI brain scan montage showing multiple views",
   },
   {
     id: "ct",
@@ -93,8 +93,8 @@ export const services: ScanService[] = [
     description: "Essential imaging, made simple.",
     detail:
       "Digital X-ray services with professional technicians and radiologist-reviewed reporting.",
-    image: "/images/xray.webp",
-    alt: "Digital radiography room at Global Scans",
+    image: "/images/xray-scan-montage.png",
+    alt: "X-ray image montage showing skull, spine and limb views",
   },
 ];
 
@@ -105,7 +105,7 @@ export const faqs = [
       "The price depends on your examination and referral. The price list is awaiting clinic confirmation. Call our team to ask for a quote and clarify what is included before you book.",
   },
   {
-    question: "How do I book an appointment?",
+    question: "How do I schedule a visit?",
     answer:
       "Choose your scan and send an appointment enquiry on WhatsApp, or call +91 9745 20 10 05. The clinic team will confirm availability, the cost, and any preparation before your visit. Your appointment is confirmed only after the team responds.",
   },
@@ -137,6 +137,6 @@ export const faqs = [
 ];
 
 export function whatsappUrl(scan = "Not sure — please guide me", date = "", doctor = "", details?: { name: string; phone: string; type: string; time: string }) {
-  const message = `Hello Global Scans, I would like to enquire about a booking.${details ? `\nName: ${details.name}\nWhatsApp number: ${details.phone}\nBooking type: ${details.type === "appointment" ? "Doctor appointment" : "Scan / imaging service"}` : ""}${doctor ? `\nDoctor: ${doctor}` : ""}${scan ? `\nScan: ${scan}` : ""}${date ? `\nPreferred date: ${date}` : ""}${details?.time ? `\nPreferred time: ${details.time}` : ""}\nPlease confirm availability, pricing, and preparation instructions.`;
+  const message = `Hello Global Scans, I would like to enquire about a booking.${details ? `\nName: ${details.name}\nWhatsApp number: ${details.phone}\nBooking type: ${details.type === "appointment" ? "Doctor consultation" : "Scan / imaging service"}` : ""}${doctor ? `\nDoctor: ${doctor}` : ""}${scan ? `\nScan: ${scan}` : ""}${date ? `\nPreferred date: ${date}` : ""}${details?.time ? `\nPreferred time: ${details.time}` : ""}\nPlease confirm availability, pricing, and preparation instructions.`;
   return `https://wa.me/919745201005?text=${encodeURIComponent(message)}`;
 }

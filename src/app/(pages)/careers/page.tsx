@@ -17,7 +17,7 @@ export default function CareersPage() {
   return (
     <>
       <section className={styles.careerHero}>
-        <div className={common.wrap}><nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/#home">Home</Link><span>/</span><span>Careers</span></nav><div className={styles.careerTop}><Reveal><p className={styles.label}>GOOD PEOPLE. MEANINGFUL WORK.</p><h1 className={styles.title}>Care is a<br /><span>team effort.</span></h1></Reveal><Reveal delay={.12}><p className={styles.body}>Bring your expertise, curiosity, and care. Start a conversation about contributing to our team in Malappuram.</p><a href="#open-roles" data-site-button className={common.primary}>Explore opportunities</a></Reveal></div></div>
+        <div className={common.wrap}><nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Careers</span></nav><div className={styles.careerTop}><Reveal><p className={styles.label}>GOOD PEOPLE. MEANINGFUL WORK.</p><h1 className={styles.title}>Care is a<br /><span>team effort.</span></h1></Reveal><Reveal delay={.12}><p className={styles.body}>Bring your expertise, curiosity, and care. Start a conversation about contributing to our team in Malappuram.</p><a href="#open-roles" data-site-button className={common.primary}>Explore opportunities</a></Reveal></div></div>
         <Reveal className={styles.careerImage}><Image src="/images/team.webp" alt="The team at Global Scans in Malappuram" fill loading="eager" sizes="85vw" /></Reveal>
       </section>
       <div className={`${common.wrap} ${styles.careerCaption}`}><span>THE PEOPLE BEHIND GLOBAL SCANS</span><span>Medimall, Malappuram</span></div>

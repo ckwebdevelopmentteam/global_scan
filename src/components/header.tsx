@@ -8,7 +8,7 @@ import { RippleBookingButton } from "./ripple-booking-button";
 import { handleHomeNavigation } from "@/lib/home-navigation";
 import styles from "./header.module.css";
 const links = [
-  { label: "Home", href: "/#home" },
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Facility", href: "/facility" },
   { label: "Career", href: "/careers" },
@@ -68,7 +68,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               key={link.href}
               className={pathname === link.href.split("#")[0] ? styles.active : undefined}
               aria-current={pathname === link.href.split("#")[0] ? "page" : undefined}
-              onClick={link.href === "/#home" ? handleHomeNavigation : undefined}
+              onClick={link.href === "/" ? handleHomeNavigation : undefined}
             >
               {link.label}
             </Link>
@@ -100,7 +100,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
               aria-current={pathname === link.href.split("#")[0] ? "page" : undefined}
               onClick={(event) => {
                 setOpen(false);
-                if (link.href === "/#home") handleHomeNavigation(event);
+                if (link.href === "/") handleHomeNavigation(event);
               }}
             >
               {link.label}

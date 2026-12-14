@@ -70,7 +70,7 @@ export function ServiceExplorer() {
             <h3 data-card-text id="service-detail-title">{selected.name}</h3><p data-card-text>{selected.detail}</p>
           </div>
         </div>
-        <div className={styles.detailFooter}><ActionButton scan={selected.name} label={`Book ${selected.name}`} className={`${styles.book} ${buttonMotion.arrowMotion}`}>Book this service <ArrowRight size={17} aria-hidden="true" /></ActionButton><Link data-card-text href={`/services#${selected.id}`}>Full service details <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
+        <div className={styles.detailFooter}><ActionButton scan={selected.name} label={`Get an Appointment for ${selected.name}`} className={`${styles.book} ${buttonMotion.arrowMotion}`}>Get an Appointment <ArrowRight size={17} aria-hidden="true" /></ActionButton><Link data-card-text href={`/services#${selected.id}`}>Full service details <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
       </aside>
       </div>
     </section>

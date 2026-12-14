@@ -29,7 +29,7 @@ const facilityEquipment: Record<string, { image: string; alt: string }> = {
   ultrasound: { image: "/images/facility-ultrasound-machine.png", alt: "Representative diagnostic ultrasound machine with a front-facing screen and probes" },
   mammography: { image: "/images/facility-mammography-machine.png", alt: "Representative digital mammography machine with its imaging arm and compression paddle" },
   echo: { image: "/images/facility-echo-machine.png", alt: "Representative echocardiography machine with a cardiac ultrasound display" },
-  xray: { image: "/images/facility-xray-machine.png", alt: "Representative digital X-ray equipment with an empty table, tube, and upright detector" },
+  xray: { image: "/images/xray-scan-montage.png", alt: "X-ray image montage showing skull, spine and limb views" },
 };
 
 const facilityQuestions = [
@@ -46,7 +46,7 @@ export default function FacilityPage() {
       <section className={styles.facilityHero}>
         <Image src="/images/reception.webp" alt="The reception at Global Scans, Medimall" fill loading="eager" sizes="100vw" />
         <div className={styles.facilityHeroCopy}>
-          <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/#home">Home</Link><span>/</span><span>Facility</span></nav>
+          <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Facility</span></nav>
           <Reveal><p className={styles.label}>STEP INSIDE GLOBAL SCANS</p><h1 className={styles.title}>A place for care.<br /><span>Space to feel calm.</span></h1><p className={styles.body}>Familiarise yourself with our centre before your visit. A warm welcome, considered spaces, and imaging with purpose.</p></Reveal>
         </div>
       </section>
@@ -68,7 +68,7 @@ export default function FacilityPage() {
             </article>
           ))}
         </div>
-        <p className={facility.serviceNote}>Equipment images are representative. <Link href="/services">Explore all services <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
+        <p className={facility.serviceNote}>Images are representative. <Link href="/services">Explore all services <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
       </section>
       <section className={facility.journey} aria-labelledby="facility-journey-title">
         <div className={common.wrap}>

@@ -36,7 +36,7 @@ export function ServiceCatalogue() {
                 {service.image ? <Image src={service.image} alt={service.alt ?? service.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" /> : <div className={styles.serviceArtwork}><Activity size={90} strokeWidth={.8} aria-hidden="true" /></div>}
                 <span>{service.tag}</span>
               </div>
-              <div className={styles.serviceCardBody}><h3 data-card-text>{service.name}</h3><p data-card-text>{service.detail}</p><ActionButton scan={service.name} label={`Enquire about ${service.name}`} className={styles.serviceCardAction}>Enquire about this service</ActionButton></div>
+              <div className={styles.serviceCardBody}><h3 data-card-text>{service.name}</h3><p data-card-text>{service.detail}</p><ActionButton scan={service.name} label={`Get an Appointment for ${service.name}`} className={styles.serviceCardAction}>Get an Appointment</ActionButton></div>
             </motion.article>
           ))}
         </AnimatePresence>

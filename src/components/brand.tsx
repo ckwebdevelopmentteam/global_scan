@@ -8,7 +8,7 @@ import { handleHomeNavigation } from "@/lib/home-navigation";
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link
-      href="/#home"
+      href="/"
       className={`brand ${styles.brand} ${light ? `brand-light ${styles.light}` : ""}`}
       aria-label="Global Scans home"
       onClick={handleHomeNavigation}

@@ -25,7 +25,7 @@ export function SiteFooter() {
             </nav>
             <nav aria-label="Patient resources">
               <h3>For patients</h3>
-              <ActionButton className="footer-link">Book an appointment</ActionButton>
+              <ActionButton className="footer-link">Schedule a Visit</ActionButton>
               <ActionButton action="pricing" className="footer-link">
                 Scans & pricing
               </ActionButton>
