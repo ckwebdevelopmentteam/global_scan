@@ -76,8 +76,8 @@
 
 .copy { position: relative; padding-block: 12px; }
 .eyebrow { margin-bottom: 22px; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; color: #6f7f67; }
-.copy h1 { font-size: clamp(58px, 5.1vw, 86px); font-weight: 500; line-height: 1.05; letter-spacing: -0.065em; }
-.copy h1 > span { display: block; color: var(--brand-brown); white-space: nowrap; }
+.copy h1 { font-size: clamp(36px, 3.4vw, 56px); font-weight: 500; line-height: 1.12; letter-spacing: -0.045em; text-wrap: balance; }
+.copy h1 > span { display: block; color: var(--brand-brown); }
 .description { max-width: 335px; margin-top: 25px; font-size: 13px; line-height: 1.8; color: #707b6b; }
 
 .book {
@@ -156,7 +156,7 @@
 
 @media (max-width: 1199px) {
   .content { padding-inline: 24px; gap: 20px; }
-  .copy h1 { font-size: clamp(54px, 5.6vw, 68px); }
+  .copy h1 { font-size: clamp(36px, 3.7vw, 44px); }
   .visual { height: 470px; }
   .footer { left: 32px; right: 32px; }
 }
@@ -164,7 +164,7 @@
 @media (min-width: 700px) and (max-width: 899px) {
   .content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding-inline: 16px; }
   .visual { height: 440px; }
-  .copy h1 { font-size: 48px; }
+  .copy h1 { font-size: 34px; }
   .eyebrow { font-size: 8px; }
   .description { font-size: 12px; }
   .careCard { left: 3%; padding: 12px; gap: 8px; font-size: 9px; }
@@ -185,7 +185,7 @@
   .imageBlend { inset: 0 -12px; }
   .careCard { left: 8%; bottom: 0; padding: 10px 13px; gap: 12px; font-size: 10px; }
   .copy { padding: 0 0 0 8px; }
-  .copy h1 { font-size: clamp(48px, 11vw, 68px); }
+  .copy h1 { font-size: clamp(32px, 8.4vw, 46px); }
   .eyebrow { font-size: 8px; letter-spacing: 0.13em; margin-bottom: 18px; }
   .description { max-width: 300px; margin-top: 20px; font-size: 12px; }
   .book { margin-top: 22px; }

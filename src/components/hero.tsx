@@ -35,8 +35,9 @@ export function Hero() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>ADVANCED IMAGING. PERSONAL CARE.</p>
           <h1 id="hero-title">
-            Clarity in
-            <span>every scan.</span>
+            The First Complete{" "}
+            <span>Diagnostic &amp; Interventional Radiology</span>{" "}
+            Centre in Malappuram
           </h1>
           <p className={styles.description}>
             A clearer picture of your health. MRI, CT and diagnostic care,
