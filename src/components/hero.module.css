@@ -61,7 +61,7 @@
   position: relative;
   height: clamp(500px, 40vw, 640px);
   min-width: 0;
-  transform: translateY(-40px) scale(1.12);
+  transform: translate(-20px, -40px) scale(1.12);
 }
 
 .imageBlend {
@@ -164,7 +164,7 @@
 
 @media (min-width: 700px) and (max-width: 899px) {
   .content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding-inline: 16px; }
-  .visual { height: 480px; transform: translateY(-24px) scale(1.06); }
+  .visual { height: 480px; transform: translate(-12px, -24px) scale(1.06); }
   .copy h1 { font-size: 34px; }
   .eyebrow { font-size: 8px; }
   .description { font-size: 12px; }
