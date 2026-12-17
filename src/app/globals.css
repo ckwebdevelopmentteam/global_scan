@@ -2734,7 +2734,7 @@ h3 {
   --line: #ded6c7;
 }
 .home-footer .footer-bottom > .footer-credit {
-  color: var(--brand-brown);
+  color: inherit;
   font-size: 12px;
   letter-spacing: normal;
 }
