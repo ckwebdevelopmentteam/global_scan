@@ -49,8 +49,8 @@ export function SiteFooter() {
               © {new Date().getFullYear()} Dr Nisar’s Global Scans & Diagnostic
               Centre.
             </span>
-            <span className="footer-credit">Designed and developed by Thynck Grwth Hub LLP</span>
-            <span className="footer-mobile-credit">Developed and designed by Thynck Grwth Hub LLP © {new Date().getFullYear()}</span>
+            <span className="footer-credit">Designed and developed by Thynck Growth Hub LLP / CK Creatives</span>
+            <span className="footer-mobile-credit">Designed and developed by Thynck Growth Hub LLP / CK Creatives © {new Date().getFullYear()}</span>
           </div>
         </div>
       </footer>

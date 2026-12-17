@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Phone,
   Plus,
@@ -91,45 +92,39 @@ export default function Home() {
         <section className="packages-section" id="packages">
           <div className="shell packages-layout">
             <div data-reveal>
-              <span className="eyebrow">SCREENING & HEALTH PACKAGES</span>
+              <span className="eyebrow">DIAGNOSTIC CARE</span>
               <h2>
-                A considered look
+                Diagnostics for every stage
                 <br />
-                <span>at your health.</span>
+                <span>of your health.</span>
               </h2>
               <p>
-                Ask your clinician which investigations are right for you.
-                Explore the structure of our upcoming package information.
+                From routine investigations to specialised medical imaging,
+                access diagnostic care tailored to your clinical needs.
               </p>
-              <span className="draft-label">
-                PACKAGE INFORMATION · PREVIEW ONLY
-              </span>
+              <Link href="/services" className="draft-label">
+                Find the right diagnostic service
+              </Link>
             </div>
             <div className="package-list" data-reveal>
-              {["Preventive screening", "Women’s health", "Heart health"].map(
-                (name) => (
-                  <div className="package-row" key={name}>
-                    <div>
-                      <h3>{name}</h3>
-                      <p>Tests, suitability & inclusions to be confirmed</p>
-                    </div>
-                    <div>
-                      <span className="package-price">Pricing pending</span>
-                      <ActionButton
-                        action="packages"
-                        className="package-button"
-                      >
-                        View preview
-                        <Plus size={16} />
-                      </ActionButton>
-                    </div>
+              {[
+                { name: "General Diagnostics", description: "Advanced imaging for routine and specialised investigations.", href: "/services#all-services" },
+                { name: "Women’s Health", description: "Dedicated ultrasound and mammography services for women’s healthcare.", href: "/services#mammography" },
+                { name: "Heart Health", description: "Echocardiography and treadmill testing to support cardiac evaluation.", href: "/services#echo" },
+              ].map(({ name, description, href }) => (
+                <div className="package-row" key={name}>
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
                   </div>
-                ),
-              )}
-              <p className="package-note">
-                Illustrative categories. Package availability is not yet
-                confirmed.
-              </p>
+                  <div>
+                    <Link href={href} className="package-button" aria-label={`Explore services: ${name}`}>
+                      Explore services
+                      <Plus size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -2839,7 +2839,9 @@ h3 {
     font-size: clamp(8px, 2.25vw, 11px);
     letter-spacing: normal;
     color: inherit;
-    white-space: nowrap;
+    width: 100%;
+    white-space: normal;
+    text-wrap: balance;
     text-align: center;
   }
 }
