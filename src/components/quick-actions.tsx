@@ -16,7 +16,7 @@ export function QuickActions() {
           <p>Schedule your visit with our team and confirm how to prepare. Find directions to our centre in Malappuram.</p>
           <div className={styles.actions}>
             <ActionButton className={styles.action} variant="sweep">
-              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Schedule a Visit
+              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Visit Our Centre
             </ActionButton>
             <CompassButton href="#contact">Get directions</CompassButton>
           </div>
