@@ -68,8 +68,9 @@
   .historyGrid { grid-template-columns: 1fr; gap: 35px; padding-top: 40px; }
   .commitments { padding-top: 48px; }
   .intro { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
+  .valueGrid { grid-template-columns: minmax(0, 1fr); }
   .valueCard { padding: 27px; }
-  .connection { padding-block: 45px; }
+  .connection { display: none; }
 
   .connectionGrid, .local { grid-template-columns: 1fr; gap: 35px; }
   .local { padding-block: 48px; }

@@ -193,6 +193,7 @@
   .value > svg { margin-bottom: 14px; }
   .cta { flex-direction: column; align-items: start; padding: 30px 25px; margin-bottom: 48px; gap: 28px; }
   .ctaActions { align-items: start; }
+  .ctaActions .primary { min-height: 40px; padding: 10px 16px; font-size: 12px; }
   .cta h2 { font-size: 33px; }
   .footer { padding-top: 36px; }
   .footerGrid { grid-template-columns: 1fr 1fr; gap: 35px 20px; }

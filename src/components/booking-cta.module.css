@@ -35,7 +35,6 @@
   .eyebrow { margin-bottom: 16px; font-size: 8px; }
   .copy p { margin-top: 17px; }
   .actions { align-items: start; }
-  .book { min-width: 210px; padding-block: 15px; }
   .or { margin-top: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
@@ -46,3 +45,8 @@
 .book { min-height: 52px; font-size: 15px; }
 .or { font-size: 12px; }
 .call { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .book { min-width: 0; min-height: 40px; gap: 20px; padding: 10px 16px; font-size: 12px; }
+  .book svg { width: 16px; height: 16px; }
+}

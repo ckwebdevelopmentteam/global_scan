@@ -40,7 +40,7 @@
   .intro { gap: 35px; }
 }
 @media (max-width: 700px) {
-  .hero { grid-template-columns: 1fr; padding-block: 25px 48px; }
+  .hero { display: none; }
   .hero h1 { font-size: clamp(36px, 8vw, 52px); }
   .heroVisual { max-width: 380px; width: 100%; margin-inline: auto; }
   .section { padding-block: 45px; }
