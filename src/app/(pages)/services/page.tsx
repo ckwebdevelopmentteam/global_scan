@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { MedicalGuidanceIcon } from "@/components/medical-guidance-icon";
@@ -38,7 +39,7 @@ export default function ServicesPage() {
           </Reveal>
         </div>
       </section>
-      <div className={styles.directory}><ServiceCatalogue /></div>
+      <div className={styles.directory}><Suspense fallback={<div className={common.wrap} role="status">Loading diagnostic services…</div>}><ServiceCatalogue /></Suspense></div>
       <section className={`${common.wrap} ${styles.directoryFooter}`}>
         <Reveal><p className={styles.label}>BEFORE YOUR EXAMINATION</p><h2 className={styles.heading}>A little preparation.<br /><span>A lot more clarity.</span></h2><p className={styles.body}>Answers to help you plan your appointment and feel more informed before you arrive.</p></Reveal>
         <div>{questions.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={19} /></summary><p>{answer}</p></details>)}</div>

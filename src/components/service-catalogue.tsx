@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { Activity, Search } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { services } from "@/lib/clinic";
@@ -9,14 +10,26 @@ import { ActionButton } from "./site-actions";
 import styles from "./inner-pages.module.css";
 import cardEffects from "./service-card-effects.module.css";
 
-const categories = ["All services", "Imaging", "Heart health", "Women’s health"];
+const categories = [
+  { id: "all", label: "All services", serviceIds: services.map((service) => service.id) },
+  { id: "general-diagnostics", label: "General Diagnostics", serviceIds: ["mri", "ct", "ultrasound", "xray"] },
+  { id: "heart-health", label: "Heart Health", serviceIds: ["echo"] },
+  { id: "womens-health", label: "Women’s Health", serviceIds: ["ultrasound", "mammography"] },
+];
 
 export function ServiceCatalogue() {
-  const [category, setCategory] = useState("All services");
+  const searchParams = useSearchParams();
+  const category = categories.find((item) => item.id === searchParams.get("category")) ?? categories[0];
+  function selectCategory(id: string) {
+    const url = new URL(window.location.href);
+    if (id === "all") url.searchParams.delete("category");
+    else url.searchParams.set("category", id);
+    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }
   const [query, setQuery] = useState("");
   const reduced = useReducedMotion();
   const results = useMemo(() => services.filter((service) =>
-    (category === "All services" || service.category === category) &&
+    category.serviceIds.includes(service.id) &&
     `${service.name} ${service.tag}`.toLowerCase().includes(query.trim().toLowerCase()),
   ), [category, query]);
 
@@ -26,7 +39,7 @@ export function ServiceCatalogue() {
         <div><p className={styles.kicker}>FIND YOUR NEXT STEP</p><h2 id="catalogue-title">Explore our services.</h2></div>
         <label className={styles.search}><Search size={18} aria-hidden="true" /><input aria-label="Search diagnostic services" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for a scan" /></label>
       </div>
-      <div className={styles.filters} aria-label="Filter services by category">{categories.map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
+      <div className={styles.filters} aria-label="Filter services by category">{categories.map((item) => <button key={item.id} type="button" aria-pressed={category.id === item.id} onClick={() => selectCategory(item.id)}>{item.label}</button>)}</div>
       <p className={styles.resultCount} role="status">{results.length} {results.length === 1 ? "service" : "services"} available to explore</p>
       <div className={styles.serviceGrid}>
         <AnimatePresence mode="popLayout" initial={false}>
@@ -41,7 +54,7 @@ export function ServiceCatalogue() {
           ))}
         </AnimatePresence>
       </div>
-      {results.length === 0 && <div className={styles.empty}><p>No services match your search.<br />Try a different term or explore all services.</p><button className={styles.secondary} onClick={() => { setQuery(""); setCategory("All services"); }}>Show all services</button></div>}
+      {results.length === 0 && <div className={styles.empty}><p>No services match your search.<br />Try a different term or explore all services.</p><button className={styles.secondary} onClick={() => { setQuery(""); selectCategory("all"); }}>Show all services</button></div>}
     </section>
   );
 }

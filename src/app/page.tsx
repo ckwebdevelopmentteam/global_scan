@@ -108,9 +108,9 @@ export default function Home() {
             </div>
             <div className="package-list" data-reveal>
               {[
-                { name: "General Diagnostics", description: "Advanced imaging for routine and specialised investigations.", href: "/services#all-services" },
-                { name: "Women’s Health", description: "Dedicated ultrasound and mammography services for women’s healthcare.", href: "/services#mammography" },
-                { name: "Heart Health", description: "Echocardiography and treadmill testing to support cardiac evaluation.", href: "/services#echo" },
+                { name: "General Diagnostics", description: "Advanced imaging for routine and specialised investigations.", href: "/services?category=general-diagnostics#all-services" },
+                { name: "Women’s Health", description: "Dedicated ultrasound and mammography services for women’s healthcare.", href: "/services?category=womens-health#all-services" },
+                { name: "Heart Health", description: "Echocardiography and treadmill testing to support cardiac evaluation.", href: "/services?category=heart-health#all-services" },
               ].map(({ name, description, href }) => (
                 <div className="package-row" key={name}>
                   <div>
