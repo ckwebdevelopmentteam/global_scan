@@ -17,6 +17,7 @@ import { LocationSection } from "@/components/location-section";
 import { QuickActions } from "@/components/quick-actions";
 import { CareExperience } from "@/components/care-experience";
 import { Testimonials } from "@/components/testimonials";
+import { approvedDoctors, approvedInterventionalProcedures } from "@/lib/content-approvals";
 import { clinic, faqs } from "@/lib/clinic";
 
 export default function Home() {
@@ -35,96 +36,49 @@ export default function Home() {
         <Technology />
 
         <CareExperience />
-        <section className="section specialists-section shell" id="specialists">
+        <section className="section specialists-section shell" id="specialists" aria-labelledby="specialists-title">
           <div className="specialists-layout">
             <div className="specialists-copy" data-reveal>
-              <span className="eyebrow">THE PEOPLE BEHIND THE PICTURE</span>
-              <h2>
-                Technology sees.
-                <br />
-                <span>Expertise understands.</span>
-              </h2>
-              <p>
-                Good imaging is only part of the story. Meet the people who
-                bring clinical perspective and care to the process.
-              </p>
-              <div className="specialist-profile">
-                <span className="profile-role">CLINICAL PROFILE · PREVIEW</span>
-                <h3>Dr. Abdunnisar M</h3>
-                <p>
-                  Qualifications & registration: <span>to be confirmed</span>
-                </p>
-                <p>
-                  Specialist interests: <span>to be confirmed</span>
-                </p>
-                <span className="profile-note">
-                  Name appears on the existing clinic website. Profile and
-                  portrait identification await clinic approval.
-                </span>
-              </div>
-              <a href={clinic.telephone} className="text-link">
-                Ask about our radiology team
-                <Plus size={16} />
+              <h2 id="specialists-title">Expertise behind<br /><span>every image.</span></h2>
+              <p>Meet the radiology specialists responsible for clinical interpretation and diagnostic care.</p>
+              {approvedDoctors.slice(0, 1).map((doctor) => (
+                <div className="specialist-profile" key={doctor.name}>
+                  <span className="profile-role">{doctor.role}</span><h3>{doctor.name}</h3>
+                  <p>{doctor.qualifications}</p><p>{doctor.speciality}</p><p>{doctor.experience}</p>
+                </div>
+              ))}
+              <a href={`mailto:${clinic.email}?subject=Meet%20our%20specialists`} className="text-link">
+                Meet Our Specialists <Plus size={16} aria-hidden="true" />
               </a>
             </div>
             <div className="specialists-portraits" data-reveal>
               <div className="lead-portrait">
-                <Image
-                  src="/images/care.webp"
-                  alt="Clinical portrait from the existing Global Scans website; identity pending confirmation"
-                  fill
-                  sizes="(max-width: 800px) 70vw, 33vw"
-                />
-              </div>
-              <div className="team-portrait">
-                <Image
-                  src="/images/team.webp"
-                  alt="The Global Scans clinic team in the reception area"
-                  fill
-                  sizes="(max-width: 800px) 55vw, 24vw"
-                />
-                <span>THE GLOBAL SCANS TEAM</span>
+                <Image src="/images/team.webp" alt="The Global Scans clinical team at reception" fill sizes="(max-width: 800px) 90vw, 45vw" />
               </div>
             </div>
           </div>
         </section>
 
-        <section className="packages-section" id="packages">
-          <div className="shell packages-layout">
+        <section className="packages-section" id="packages" aria-labelledby="interventional-title">
+          <div className="shell packages-layout" id="interventional-radiology">
             <div data-reveal>
-              <span className="eyebrow">DIAGNOSTIC CARE</span>
-              <h2>
-                Diagnostics for every stage
-                <br />
-                <span>of your health.</span>
-              </h2>
-              <p>
-                From routine investigations to specialised medical imaging,
-                access diagnostic care tailored to your clinical needs.
-              </p>
-              <Link href="/services" className="draft-label">
-                Find the right diagnostic service
-              </Link>
+              <h2 id="interventional-title">Beyond imaging.<br /><span>Towards treatment.</span></h2>
+              <p>Discover image-guided interventional radiology procedures and specialised clinical services.</p>
+              <a href={`mailto:${clinic.email}?subject=Interventional%20radiology%20enquiry`} className="draft-label">Explore Interventional Radiology</a>
             </div>
             <div className="package-list" data-reveal>
-              {[
-                { name: "General Diagnostics", description: "Advanced imaging for routine and specialised investigations.", href: "/services?category=general-diagnostics#all-services" },
-                { name: "Women’s Health", description: "Dedicated ultrasound and mammography services for women’s healthcare.", href: "/services?category=womens-health#all-services" },
-                { name: "Heart Health", description: "Echocardiography and treadmill testing to support cardiac evaluation.", href: "/services?category=heart-health#all-services" },
-              ].map(({ name, description, href }) => (
+              {approvedInterventionalProcedures.map(({ name, description, href }) => (
                 <div className="package-row" key={name}>
-                  <div>
-                    <h3>{name}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <div>
-                    <Link href={href} className="package-button" aria-label={`Explore services: ${name}`}>
-                      Explore services
-                      <Plus size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
+                  <div><h3>{name}</h3><p>{description}</p></div>
+                  <div><Link href={href} className="package-button" aria-label={`Explore ${name}`}>Explore procedure <Plus size={16} aria-hidden="true" /></Link></div>
                 </div>
               ))}
+              {approvedInterventionalProcedures.length === 0 && (
+                <div className="package-row">
+                  <div><h3>Discuss your referral</h3><p>Contact our radiology team to confirm which procedures are available and arrange the appropriate consultation.</p></div>
+                  <div><a href={clinic.telephone} className="package-button">Contact the team <Plus size={16} aria-hidden="true" /></a></div>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -137,21 +91,18 @@ export default function Home() {
               <Stethoscope size={30} strokeWidth={1.4} />
             </div>
             <div>
-              <span className="eyebrow">FOR REFERRING CLINICIANS</span>
               <h2>
-                Better information.
-                <br />A more connected care journey.
+                Supporting better<br />clinical decisions.
               </h2>
               <p>
-                Contact our team about scan availability, referral requirements,
-                and report coordination.
+                Connect with our radiology team for referral coordination, examination availability and report-related assistance.
               </p>
             </div>
             <a
               className="button button-outline"
               href={`mailto:${clinic.email}?subject=Clinician%20referral%20enquiry`}
             >
-              Discuss a patient referral
+              Connect With Our Radiology Team
             </a>
           </div>
         </section>
@@ -159,13 +110,10 @@ export default function Home() {
         <section className="section faq-section shell" id="faq">
           <div className="faq-layout">
             <div data-reveal>
-              <span className="eyebrow">A LITTLE MORE CLARITY</span>
               <h2>
-                Good questions.
-                <br />
-                <span>Clear next steps.</span>
+                Before your scan.
               </h2>
-              <p>Everything starts with feeling informed.</p>
+
               <a href={clinic.telephone} className="text-link">
                 <Phone size={16} />
                 Talk to our team

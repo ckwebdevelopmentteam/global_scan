@@ -7,11 +7,6 @@ import { services } from "@/lib/clinic";
 import styles from "./hero.module.css";
 import buttonMotion from "./arrow-button-motion.module.css";
 
-const serviceLabels: Record<string, string> = {
-  ultrasound: "Ultrasound",
-  echo: "Echocardiography",
-};
-
 export function Hero() {
   return (
     <section className={styles.hero} id="home" aria-labelledby="hero-title">
@@ -36,12 +31,11 @@ export function Hero() {
           </a>
         </div>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>ADVANCED IMAGING. EXPERT CARE.</p>
           <h1 id="hero-title">
             Advanced Diagnostics &amp; <span>Interventional Radiology</span> in Malappuram
           </h1>
           <p className={styles.description}>
-            Precision imaging, advanced technology and expert radiology care — all under one roof.
+            Comprehensive diagnostic imaging and specialist radiology services, supported by experienced medical professionals.
           </p>
           <div className={styles.heroActions}>
             <ActionButton className={`${styles.book} ${buttonMotion.arrowMotion}`}>
@@ -53,7 +47,7 @@ export function Hero() {
           <div className={styles.services} aria-label="Schedule a diagnostic visit">
             <div className={styles.servicesHeading}>
               <span className={styles.servicesLabel}>Our diagnostic services</span>
-              <a href="/services" className={styles.specialtyLink}>Interventional Radiology <ArrowRight size={18} aria-hidden="true" /></a>
+              <a href="#interventional-radiology" className={styles.specialtyLink}>Interventional Radiology <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
             <div className={styles.pills}>
               {services.map((service) => {
@@ -65,7 +59,7 @@ export function Hero() {
                   className={`${styles.pill} ${buttonMotion.arrowMotion}`}
                 >
                   <span className={styles.serviceImage}>{service.image && <Image src={service.image} alt="" fill sizes="72px" />}</span>
-                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy</> : service.id === "mammography" ? <>Mammo<wbr />graphy</> : serviceLabels[service.id] ?? service.name}</span>
+                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy (ECHO)</> : service.id === "mammography" ? <>Mammo<wbr />graphy</> : service.name}</span>
                   <ArrowRight className={styles.serviceArrow} size={14} strokeWidth={1.5} aria-hidden="true" />
                 </ActionButton>
                 );

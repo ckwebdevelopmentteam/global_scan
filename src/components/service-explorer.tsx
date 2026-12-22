@@ -26,9 +26,9 @@ export function ServiceExplorer() {
   return (
     <section className={styles.section} id="services" aria-labelledby="services-title">
       <div className={styles.heading}>
-        <div><span className={styles.eyebrow}><span /> OUR DIAGNOSTIC SERVICES</span>
-        <h2 id="services-title">A complete picture.<br /><span>Centred around you.</span></h2></div>
-        <p>Different ways to see. One focus: your health.<br />Select a service around the scan to explore.</p>
+        <div>
+        <h2 id="services-title">The right scan.<br /><span>A clearer understanding.</span></h2></div>
+        <p>Explore our diagnostic services, imaging capabilities and examination details.</p>
       </div>
       <div className={styles.explorer}>
       <div className={styles.stage}>
@@ -67,10 +67,10 @@ export function ServiceExplorer() {
         <div className={styles.detailBody} aria-live="polite" aria-atomic="true">
           <div className={styles.detailContent} key={selected.id}>
             <div data-card-text className={styles.detailCategory}><ServiceMedicalIcon service={selected.id} width={22} height={22} /><span>{selected.category}</span></div>
-            <h3 data-card-text id="service-detail-title">{selected.name}</h3><p data-card-text>{selected.detail}</p>
+            <h3 data-card-text id="service-detail-title">{selected.name}</h3><p data-card-text>{selected.detail}</p><p data-card-text className={styles.preparation}>Share your referral with the team to confirm examination options and preparation.</p>
           </div>
         </div>
-        <div className={styles.detailFooter}><ActionButton scan={selected.name} label={`Get an Appointment for ${selected.name}`} className={`${styles.book} ${buttonMotion.arrowMotion}`}>Get an Appointment <ArrowRight size={17} aria-hidden="true" /></ActionButton><Link data-card-text href={`/services#${selected.id}`}>Full service details <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
+        <div className={styles.detailFooter}><ActionButton action="pricing" scan={selected.name} label={`Enquire about pricing for ${selected.name}`} className={`${styles.book} ${buttonMotion.arrowMotion}`}>Enquire About Pricing <ArrowRight size={17} aria-hidden="true" /></ActionButton><Link data-card-text href={`/services#${selected.id}`}>View Scan Details <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
       </aside>
       </div>
     </section>

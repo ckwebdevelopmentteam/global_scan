@@ -10,10 +10,10 @@ export function LocationSection() {
         <div className={styles.sectionLabel}><span><i aria-hidden="true" /> COME FIND US</span><span>GLOBAL SCANS / MALAPPURAM</span></div>
         <div className={styles.locationGrid}>
           <div className={styles.addressCard}>
-            <div className={styles.addressTop}><span>YOUR VISIT STARTS HERE</span><MapPin size={20} strokeWidth={1.3} aria-hidden="true" /></div>
-            <h2 id="location-title">We’re here.<br /><span>In Malappuram.</span></h2>
-            <div className={styles.address}><strong>Second Floor, Medimall</strong><address>Valiyavaramba Road, Down Hill P.O,<br />Malappuram, Kerala 676519</address></div>
-            <a data-site-button className={styles.directions} href={clinic.maps} target="_blank" rel="noreferrer">Get directions <span><ArrowUpRight size={20} strokeWidth={1.4} aria-hidden="true" /></span></a>
+            <div className={styles.addressTop}><span>VISIT GLOBAL SCANS</span><MapPin size={20} strokeWidth={1.3} aria-hidden="true" /></div>
+            <h2 id="location-title">Expert care.<br /><span>Close to you.</span></h2>
+            <div className={styles.address}><strong>Second Floor, Medimall</strong><address>Valiyavaramba Road, Down Hill P.O,<br />Malappuram, Kerala 676519</address><p>{clinic.serviceHours}. Call to confirm your examination’s availability.</p></div>
+            <a data-site-button className={styles.directions} href={clinic.maps} target="_blank" rel="noreferrer">Get Directions <span><ArrowUpRight size={20} strokeWidth={1.4} aria-hidden="true" /></span></a>
           </div>
           <LocationMap />
         </div>

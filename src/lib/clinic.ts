@@ -6,6 +6,7 @@ export const clinic = {
   address:
     "Second Floor, Medimall, Valiyavaramba Road, Down Hill P.O, Malappuram, Kerala 676519",
   maps: "https://www.google.com/maps/search/?api=1&query=Dr+Nisars+Global+Scans+Medimall+Malappuram",
+  serviceHours: "24/7 service",
   source: "https://www.drnhc.com/dngsdc/",
 };
 
@@ -98,42 +99,16 @@ export const services: ScanService[] = [
   },
 ];
 
+// The full catalogue shares the approved diagnostic service list.
+export const catalogueServices = services;
+
 export const faqs = [
-  {
-    question: "How much will my scan cost?",
-    answer:
-      "The price depends on your examination and referral. The price list is awaiting clinic confirmation. Call our team to ask for a quote and clarify what is included before you book.",
-  },
-  {
-    question: "How do I schedule a visit?",
-    answer:
-      "Choose your scan and send an appointment enquiry on WhatsApp, or call +91 9745 20 10 05. The clinic team will confirm availability, the cost, and any preparation before your visit. Your appointment is confirmed only after the team responds.",
-  },
-  {
-    question: "What should I bring to my appointment?",
-    answer:
-      "Keep your doctor’s referral, any relevant earlier reports or images, and identification ready. Our team can confirm which documents are needed for your particular scan.",
-  },
-  {
-    question: "Do I need to prepare before my scan?",
-    answer:
-      "Preparation depends on the scan your doctor has requested. Contact the clinic before your visit for instructions specific to your appointment, including whether any preparation is needed.",
-  },
-  {
-    question: "How long does a scan take?",
-    answer:
-      "Appointment length varies by scan and any preparation required. The clinic will confirm the expected time for your examination when you enquire. We haven’t added unverified duration estimates to this preview.",
-  },
-  {
-    question: "When will my report be ready?",
-    answer:
-      "Report availability depends on the examination. The clinic team will explain the expected timeline and how to collect your report when you book or arrive.",
-  },
-  {
-    question: "Where is Global Scans located?",
-    answer:
-      "You’ll find us on the Second Floor of Medimall, Valiyavaramba Road, Down Hill P.O, Malappuram, Kerala 676519. Use the directions link below to plan your visit, or call our team for help finding us.",
-  },
+  { question: "How much does my scan cost?", answer: "Charges depend on the examination on your referral. Contact our team for a quote and confirm what is included before requesting an appointment." },
+  { question: "Do I need an appointment?", answer: "Please contact the team before travelling to confirm examination availability. An online enquiry is a request; your appointment is confirmed only when the clinic responds." },
+  { question: "What documents should I bring?", answer: "Bring your referral and relevant previous reports or images. Ask the team whether anything else is needed for your examination." },
+  { question: "How should I prepare for my scan?", answer: "Preparation depends on your examination. Obtain the clinic’s instructions before your visit, including any guidance about food, fluids or medicines. Follow the instructions given for your appointment." },
+  { question: "When can I collect my report?", answer: "Report timing varies by examination. The team will confirm the expected collection time for your visit." },
+  { question: "How can I access my reports?", answer: "Contact the clinic to confirm how your report will be provided or collected. This website does not provide access to patient reports." },
 ];
 
 export function whatsappUrl(scan = "Not sure — please guide me", date = "", doctor = "", details?: { name: string; phone: string; type: string; time: string }) {

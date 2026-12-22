@@ -188,3 +188,5 @@
 
 @media (min-width: 360px) and (max-width: 700px) { .serviceName { font-size: 12px; } }
 @media (min-width: 500px) and (max-width: 700px) { .serviceTag { font-size: 10px; } }
+
+.detailContent .preparation { margin-top: 12px; font-size: var(--content-small); line-height: 1.6; }

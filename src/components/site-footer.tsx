@@ -1,6 +1,6 @@
 import { Brand } from "./brand";
 import { ActionButton } from "./site-actions";
-import { clinic, services } from "@/lib/clinic";
+import { clinic, catalogueServices } from "@/lib/clinic";
 
 export function SiteFooter() {
   return (
@@ -16,21 +16,22 @@ export function SiteFooter() {
               <span>Malappuram, Kerala, India</span>
             </div>
             <nav aria-label="Services">
-              <h3>Our services</h3>
-              {services.map((s) => (
-                <ActionButton scan={s.name} className="footer-link" key={s.id}>
+              <h3>Diagnostic services</h3>
+              {catalogueServices.map((s) => (
+                <a href={`/services#${s.id}`} key={s.id}>
                   {s.name}
-                </ActionButton>
+                </a>
               ))}
             </nav>
             <nav aria-label="Patient resources">
               <h3>For patients</h3>
-              <ActionButton className="footer-link">Schedule a Visit</ActionButton>
+              <ActionButton className="footer-link">Request an Appointment</ActionButton>
               <ActionButton action="pricing" className="footer-link">
                 Scans & pricing
               </ActionButton>
               <a href="/#patient-resources">Your visit</a>
-              <a href="/#faq">FAQs</a>
+              <a href="/#faq">Scan preparation & reports</a>
+              <a href={clinic.telephone}>Patient assistance</a>
               <ActionButton action="privacy" className="footer-link">
                 Privacy & patient information
               </ActionButton>
@@ -39,7 +40,6 @@ export function SiteFooter() {
               <h3>Get in touch</h3>
               <a href={clinic.telephone}>{clinic.phone}</a>
               <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
-              <a href="/contact">Find the centre</a>
               <a href="/#referrals">For referring doctors</a>
               <a href="/about">About Global Scans</a>
             </nav>
@@ -49,8 +49,6 @@ export function SiteFooter() {
               © {new Date().getFullYear()} Dr Nisar’s Global Scans & Diagnostic
               Centre.
             </span>
-            <span className="footer-credit">Designed and developed by Thynck Growth Hub LLP / CK Creatives</span>
-            <span className="footer-mobile-credit">Designed and developed by Thynck Growth Hub LLP / CK Creatives © {new Date().getFullYear()}</span>
           </div>
         </div>
       </footer>

@@ -97,3 +97,5 @@
   .contactCard, .hoursCard { padding: 25px; }
 }
 @media (max-width: 800px) { .contactCard strong { font-size: 14px; } }
+
+.address > p { margin-top: 12px; color: var(--brand-gold-soft); font-size: var(--content-small, 12px); line-height: 1.7; }

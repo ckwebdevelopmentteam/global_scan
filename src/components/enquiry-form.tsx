@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ChevronDown, Mail } from "lucide-react";
-import { clinic, services } from "@/lib/clinic";
+import { clinic, catalogueServices as services } from "@/lib/clinic";
 import { careerRoles } from "@/lib/careers";
 import styles from "./inner-pages.module.css";
 import application from "./career-application.module.css";

@@ -9,12 +9,12 @@ export function BookingCta() {
       <div className="shell">
         <div className={styles.panel}>
           <div className={styles.copy}>
-            <span className={styles.eyebrow}>YOUR NEXT STEP</span>
-            <h2 id="booking-cta-title">Your health deserves<br /><span>a little clarity.</span></h2>
-            <p>Expert imaging. Thoughtful care.<br />Let’s take your next step, together.</p>
+
+            <h2 id="booking-cta-title">Let’s plan<br /><span>your next visit.</span></h2>
+            <p>Connect with our team to discuss your examination, availability and appointment requirements.</p>
           </div>
           <div className={styles.actions}>
-            <ActionButton className={styles.book} variant="default">Book Your Consultation <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></ActionButton>
+            <ActionButton className={styles.book} variant="default">Request an Appointment <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></ActionButton>
             <span className={styles.or}>Prefer a conversation?</span>
             <a className={styles.call} href={clinic.telephone}><Phone size={14} strokeWidth={1.5} aria-hidden="true" />{clinic.phone}</a>
           </div>

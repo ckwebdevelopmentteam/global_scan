@@ -12,36 +12,36 @@ const mriMedia = {
   src: "/videos/scanner-showcase.mp4",
   poster: "/videos/scanner-showcase-poster.webp",
   description: "A radiology professional preparing a patient for an MRI scan",
-  caption: "MRI SCANNING · A CLOSER LOOK",
+  caption: "IMAGING TECHNOLOGY · ILLUSTRATIVE VIDEO",
 };
 
 const features = [
   {
-    id: "imaging", label: "Imaging detail", subtitle: "The technology behind your scan", Icon: ImagingDetailIcon,
-    x: "51%", y: "44%", title: "A clearer view starts here.",
-    copy: "Explore our 1.5 Tesla MRI suite. Speak with our team about your referral, preparation, and the examination recommended by your doctor.",
+    id: "imaging", label: "Imaging Technology", subtitle: "MRI and CT capabilities", Icon: ImagingDetailIcon,
+    x: "51%", y: "44%", title: "Imaging systems for your examination.",
+    copy: "The clinic lists 1.5 Tesla MRI and 128-slice CT alongside ultrasound, mammography and digital X-ray. Confirm the examination on your referral with the team.",
     media: mriMedia,
   },
   {
-    id: "comfort", label: "Patient comfort", subtitle: "Space for a more considered visit", Icon: HeartHandshake,
-    x: "28%", y: "73%", title: "Room to feel more at ease.",
-    copy: "A little familiarity can make a difference. Ask us about the scanning space, what to expect, and the support available before your visit.",
+    id: "comfort", label: "Interventional Radiology", subtitle: "Discuss an image-guided procedure", Icon: HeartHandshake,
+    x: "28%", y: "73%", title: "Discuss your referral.",
+    copy: "Contact the radiology team about currently available image-guided procedures, consultation requirements and the next step for your referral.",
     media: {
-      src: "/videos/patient-comfort.mp4",
-      poster: "/videos/patient-comfort-poster.webp",
-      description: "A bright treatment room with a reclining patient chair",
-      caption: "SPACES FOR CARE · A CLOSER LOOK",
+      src: "/videos/patient-comfort-ultrasound.mp4",
+      poster: "/videos/patient-comfort-ultrasound-poster.webp",
+      description: "A healthcare professional operating ultrasound controls during a patient examination",
+      caption: "INTERVENTIONAL RADIOLOGY · ILLUSTRATIVE VIDEO",
     },
   },
   {
-    id: "guidance", label: "Expert guidance", subtitle: "People to help with your next step", Icon: MessagesSquare,
-    x: "74%", y: "27%", title: "Good care begins with a conversation.",
-    copy: "From preparation to collecting your report, bring your questions to our team. We’ll help you understand the next step in your visit.",
+    id: "guidance", label: "Patient Facilities", subtitle: "Plan your visit to Medimall", Icon: MessagesSquare,
+    x: "74%", y: "27%", title: "Know the space before you arrive.",
+    copy: "Our reception and patient lounge are on the second floor of Medimall. Contact the team before travelling if you need assistance reaching the centre.",
     media: {
       src: "/videos/expert-guidance.mp4",
       poster: "/videos/expert-guidance-poster.webp",
       description: "A doctor reviewing diagnostic scan images on a monitor",
-      caption: "UNDERSTANDING THE IMAGE · A CLOSER LOOK",
+      caption: "PATIENT FACILITIES · ILLUSTRATIVE VIDEO",
     },
   },
 ];
@@ -89,8 +89,8 @@ export function Technology() {
     <section className={styles.section} id="technology" aria-labelledby="technology-title">
       <div className="shell">
         <div className={styles.intro} data-reveal>
-          <div><p className={styles.eyebrow}>A LOOK INSIDE GLOBAL SCANS</p><h2 id="technology-title">Behind the image.<br /><span>Care in every detail.</span></h2></div>
-          <p className={styles.introCopy}>Get to know the space around your scan.<br />Three perspectives. One thoughtful experience.</p>
+          <div><h2 id="technology-title">Technology that<br /><span>brings clarity.</span></h2></div>
+          <p className={styles.introCopy}>Explore the imaging systems and dedicated clinical facilities behind our diagnostic services.</p>
         </div>
         <div className={styles.showcase}>
           <div className={styles.photo}>
@@ -127,7 +127,7 @@ export function Technology() {
               <div className={styles.cardContent} key={current.id}>
                 <div className={styles.cardTop}><span className={styles.featureIcon}><Icon width={30} height={30} strokeWidth={1.35} aria-hidden="true" /></span><span>{current.label}</span><small>{String(active + 1).padStart(2, "0")} / 03</small></div>
                 <h3>{current.title}</h3><p>{current.copy}</p>
-                <Link data-site-button href="/facility">Explore our facility <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link data-site-button href="/facility">Explore Our Facilities <ArrowUpRight size={17} aria-hidden="true" /></Link>
               </div>
             </div>
             <span className={styles.provenance}>{current.media.caption}</span>

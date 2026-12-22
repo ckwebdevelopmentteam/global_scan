@@ -54,7 +54,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
     <>
     {!overlay && <div className={styles.spacer} aria-hidden="true" />}
     <header
-      className={`${styles.header} ${overlay ? styles.overlay : ""} ${scrolled ? styles.scrolled : ""} ${hidden && !open ? styles.hidden : ""}`}
+      className={`${styles.header} ${styles.masthead} ${scrolled ? styles.scrolled : ""} ${hidden && !open ? styles.hidden : ""}`}
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) setHidden(false);
       }}

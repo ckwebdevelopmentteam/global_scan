@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Accessibility, ArrowUpRight, Check, ChevronDown, ClipboardList, MapPin, MessagesSquare } from "lucide-react";
 import { FacilityGallery } from "@/components/facility-gallery";
-import { PageCTA } from "@/components/inner-page";
 import { Reveal } from "@/components/page-motion";
 import { clinic, services } from "@/lib/clinic";
 import common from "@/components/inner-pages.module.css";
@@ -86,7 +85,6 @@ export default function FacilityPage() {
         <Reveal><p className={facility.label}>A FEW PRACTICAL DETAILS</p><h2 id="facility-faq-title">Before you set off.<br /><span>A little more clarity.</span></h2><p className={facility.faqDescription}>Questions about finding us, preparing for your visit, or arranging support? Start here, or speak with our team.</p><div className={facility.locationNote}><MapPin size={23} strokeWidth={1.4} aria-hidden="true" /><div><strong>Find us at Medimall</strong><p>Second Floor · Valiyavaramba Road<br />Malappuram, Kerala 676519</p><a href={clinic.maps} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15} aria-hidden="true" /></a></div></div></Reveal>
         <div className={facility.faqList}>{facilityQuestions.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={18} aria-hidden="true" /></summary><p>{answer}</p></details>)}<p className={facility.helpNote}><Check size={16} aria-hidden="true" />Confirm appointment details and preparation with our team before travelling.</p></div>
       </section>
-      <PageCTA branded title="Let’s make your visit a little easier." description="Talk to our team about your referral, appointment, or support needs. We’ll help you plan your next step at Global Scans." />
     </>
   );
 }

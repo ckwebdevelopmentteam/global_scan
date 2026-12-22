@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import { LayoutGroup } from "framer-motion";
 import { Tab } from "@/components/ui/pricing-tab";
-import { clinic, services, whatsappUrl } from "@/lib/clinic";
+import { clinic, catalogueServices as services, whatsappUrl } from "@/lib/clinic";
+import { approvedDoctors } from "@/lib/content-approvals";
 import { Button, type ButtonVariant } from "./button";
 
 type Action = "booking" | "pricing" | "privacy" | "packages";
@@ -91,8 +92,8 @@ export function SiteActions({ children }: { children: ReactNode }) {
     };
   }, [state]);
   const titles = {
-    booking: "Your next step, made simple.",
-    pricing: "Clarity on costs, too.",
+    booking: "Request an appointment.",
+    pricing: "Enquire about examination charges.",
     privacy: "Your information matters.",
     packages: "Screening, considered carefully.",
   };
@@ -128,7 +129,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
             {state.action === "booking" && (
               <>
                 <p>
-                  Share your details and preferred visit time. Our team will confirm availability and help you prepare.
+                  Share your details and preferred visit time. This is an appointment enquiry; the clinic will contact you to confirm availability.
                 </p>
                 <form
                   onSubmit={(e) => {
@@ -155,7 +156,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   </div></div>
                   <LayoutGroup id="booking-type">
                     <div className="booking-tabs" role="group" aria-label="Booking type">
-                      {[{ value: "scan", text: "Schedule a Visit" }, { value: "appointment", text: "Doctor consultation" }].map((option) => (
+                      {[{ value: "scan", text: "Examination enquiry" }, { value: "appointment", text: "Doctor consultation" }].map((option) => (
                         <Tab key={option.value} text={option.text} selected={bookingType === option.value} setSelected={() => setBookingType(option.value)} className="booking-tab" />
                       ))}
                     </div>
@@ -165,7 +166,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                       <label htmlFor="booking-scan">Select a service</label>
                       <div className="select-wrap">
                         <select id="booking-scan" value={scan} onChange={(e) => setScan(e.target.value)} required>
-                          <option value="" disabled>Select your scan</option>
+                          <option value="" disabled>Select your examination</option>
                           {services.map((service) => <option key={service.id}>{service.name}</option>)}
                         </select>
                         <ChevronDown size={17} />
@@ -177,7 +178,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                       <div className="select-wrap">
                         <select id="booking-doctor" value={doctor} onChange={(e) => setDoctor(e.target.value)}>
                           <option value="">No preference</option>
-                          {["Dr. Abdunnisar M", "Dr. CA Kadheeja", "Dr. Hijaz Aslam Elayedath", "Dr. Husna Ahammed PC"].map((name) => <option key={name}>{name}</option>)}
+                          {approvedDoctors.map(({ name }) => <option key={name}>{name}</option>)}
                         </select>
                         <ChevronDown size={17} />
                       </div>
@@ -186,20 +187,15 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   <div className="booking-schedule">
                     <div>
                       <label htmlFor="booking-date">Preferred date</label>
-                      <input type="date" id="booking-date" name="date" min={today} value={date} onChange={(e) => {
-                        const value = e.target.value;
-                        const isSunday = value !== "" && new Date(`${value}T12:00:00`).getDay() === 0;
-                        e.target.setCustomValidity(isSunday ? "The clinic is closed on Sundays. Please choose Monday to Saturday." : "");
-                        setDate(value);
-                      }} aria-describedby="booking-hours" required />
+                      <input type="date" id="booking-date" name="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} aria-describedby="booking-hours" required />
                     </div>
                     <div>
                       <label htmlFor="booking-time">Preferred time</label>
                       <div className="select-wrap">
                         <select id="booking-time" name="time" defaultValue="" required>
                           <option value="" disabled>Select a time</option>
-                          {Array.from({ length: 16 }, (_, index) => {
-                            const hour = 9 + Math.floor(index / 2);
+                          {Array.from({ length: 48 }, (_, index) => {
+                            const hour = Math.floor(index / 2);
                             const minute = index % 2 === 0 ? "00" : "30";
                             const time = `${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}`;
                             return <option key={time} value={time}>{time}</option>;
@@ -210,9 +206,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                     </div>
                   </div>
                   <p id="booking-hours" className="form-note" role="status">
-                    {date && new Date(`${date}T12:00:00`).getDay() === 0
-                      ? "Closed on Sundays. Please choose Monday to Saturday."
-                      : "Monday–Saturday, 9:00 AM–4:30 PM. Sunday closed."}
+                    Preferred times are requests, subject to the clinic’s confirmation.
                   </p>
                   <p className="form-note">
                     <ShieldCheck size={17} />
@@ -235,20 +229,19 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   Pricing depends on the examination and your referral. Ask our
                   team for a quote before booking.
                 </p>
-                <div className="draft-label">
-                  PRICE LIST · PENDING CLINIC CONFIRMATION
-                </div>
+                <p>{state.scan ? `Ask the team for a quote for ${state.scan}.` : "Contact the team with the examination listed on your referral."}</p>
+                <a className="text-link" href={`mailto:${clinic.email}?subject=${encodeURIComponent(`Pricing enquiry${state.scan ? ` — ${state.scan}` : ""}`)}`}>Email a pricing enquiry</a>
                 <div className="price-list">
                   {services.map((s) => (
                     <div key={s.id}>
                       <span>{s.name}</span>
-                      <span>To be confirmed</span>
+                      <a href={clinic.telephone} aria-label={`Ask about pricing for ${s.name}`}>Ask the team</a>
                     </div>
                   ))}
                 </div>
                 <button
                   className="button button-dark"
-                  onClick={() => setState({ action: "booking" })}
+                  onClick={() => setState({ action: "booking", scan: state.scan })}
                 >
                   Enquire about a scan
                 </button>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Activity, Search } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { services } from "@/lib/clinic";
+import { catalogueServices as services } from "@/lib/clinic";
 import { ActionButton } from "./site-actions";
 import styles from "./inner-pages.module.css";
 import cardEffects from "./service-card-effects.module.css";

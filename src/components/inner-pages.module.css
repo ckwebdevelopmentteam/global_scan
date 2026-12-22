@@ -243,3 +243,7 @@
   .editorialImage > img, .serviceCardImage > img, .galleryItem img { transition: none; }
   .primary:hover, .editorialImage:hover > img, .serviceCard:hover img, .galleryItem:hover img { transform: none; }
 }
+
+@media (max-width: 700px) {
+  .field input, .field select, .field textarea, .search input { font-size: 16px; }
+}

@@ -2776,6 +2776,9 @@ h3 {
 .booking-dialog label { font-size: 12px; font-weight: 500; margin-block: 16px 8px; color: #5e513e; }
 .booking-dialog input, .booking-dialog select { border-radius: 12px; border: 1px solid #e2d9c9; background: #fff; height: 49px; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
 .booking-dialog input::placeholder { color: #a29a8e; }
+@media (max-width: 700px) {
+  .booking-dialog input, .booking-dialog select { font-size: 16px; }
+}
 .booking-dialog input:hover, .booking-dialog select:hover { border-color: #b9a47e; }
 .booking-dialog input:focus-visible, .booking-dialog select:focus-visible { outline: none; border-color: var(--brand-brown); box-shadow: 0 0 0 3px #674d1f12; }
 .booking-dialog .select-wrap svg { color: #8e7854; }
@@ -2844,4 +2847,13 @@ h3 {
     text-wrap: balance;
     text-align: center;
   }
+}
+
+/* Keep the single copyright line visible after removing developer credits. */
+.home-footer .footer-bottom > span:first-child { display: block; width: 100%; font-size: inherit; letter-spacing: normal; }
+
+@media (max-width: 899px) {
+  .home-page .specialists-portraits { min-height: 0; padding: 0; }
+  .home-page .specialists-portraits .lead-portrait { width: 100%; height: auto; aspect-ratio: 1000 / 667; }
+  .home-page .specialists-portraits .lead-portrait img { object-fit: contain; object-position: center; }
 }

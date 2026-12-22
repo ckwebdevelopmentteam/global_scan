@@ -8,17 +8,17 @@ export function QuickActions() {
     <section className={styles.section} aria-labelledby="quick-actions-title" id="quick-actions">
       <div className={styles.layout}>
         <div className={styles.message}>
-          <span className={styles.eyebrow}>YOUR VISIT STARTS HERE</span>
-          <h2 id="quick-actions-title">Schedule a visit.<br /><span>Plan your visit.</span></h2>
-          <ActionButton action="pricing" className={styles.pricing}>Explore scans & pricing <ArrowRight size={16} aria-hidden="true" /></ActionButton>
+
+          <h2 id="quick-actions-title">Know your scan.<br /><span>Know your cost.</span></h2>
+          <ActionButton action="pricing" className={styles.pricing}>Enquire About Pricing <ArrowRight size={16} aria-hidden="true" /></ActionButton>
         </div>
         <div className={styles.guidance}>
-          <p>Schedule your visit with our team and confirm how to prepare. Find directions to our centre in Malappuram.</p>
+          <p>Get information about examination charges, scan availability and preparation before scheduling your appointment.</p>
           <div className={styles.actions}>
             <ActionButton className={styles.action} variant="sweep">
-              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Visit Our Centre
+              <CalendarDays size={16} strokeWidth={1.4} aria-hidden="true" />Request an Appointment
             </ActionButton>
-            <CompassButton href="#contact">Get directions</CompassButton>
+            <CompassButton className={styles.directions} href="#contact">Get directions</CompassButton>
           </div>
         </div>
       </div>
