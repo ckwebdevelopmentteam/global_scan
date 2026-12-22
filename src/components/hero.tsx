@@ -1,14 +1,16 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bone, Brain, CircleDot, HeartPulse, MapPin, Monitor, ScanLine, Waves } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ScanLine } from "lucide-react";
 import { HeroIllustrations } from "./hero-illustrations";
 import { HeroBackdrop } from "./hero-backdrop";
 import { ActionButton } from "./site-actions";
-import { Button } from "./button";
 import { services } from "@/lib/clinic";
 import styles from "./hero.module.css";
 import buttonMotion from "./arrow-button-motion.module.css";
 
-const serviceIcons = { mri: Brain, ct: CircleDot, ultrasound: Monitor, mammography: Waves, echo: HeartPulse, xray: Bone };
+const serviceLabels: Record<string, string> = {
+  ultrasound: "Ultrasound",
+  echo: "Echocardiography",
+};
 
 export function Hero() {
   return (
@@ -34,34 +36,36 @@ export function Hero() {
           </a>
         </div>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>ADVANCED IMAGING. PERSONAL CARE.</p>
+          <p className={styles.eyebrow}>ADVANCED IMAGING. EXPERT CARE.</p>
           <h1 id="hero-title">
-            The First Complete{" "}
-            <span>Diagnostic &amp; Interventional Radiology</span>{" "}
-            Centre in Malappuram
+            Advanced Diagnostics &amp; <span>Interventional Radiology</span> in Malappuram
           </h1>
           <p className={styles.description}>
-            A clearer picture of your health. MRI, CT and diagnostic care,
-            with you at the centre.
+            Precision imaging, advanced technology and expert radiology care — all under one roof.
           </p>
-          <Button href="#services" variant="default" className={`${styles.book} ${buttonMotion.arrowMotion}`}>
-            Explore Our Services
-            <span aria-hidden="true"><ArrowRight size={19} /></span>
-          </Button>
+          <div className={styles.heroActions}>
+            <ActionButton className={`${styles.book} ${buttonMotion.arrowMotion}`}>
+              Book an Appointment
+              <span aria-hidden="true"><ArrowRight size={19} /></span>
+            </ActionButton>
+            <a data-site-button className={`${styles.explore} ${buttonMotion.arrowMotion}`} href="#services">Explore Services <ArrowRight size={21} aria-hidden="true" /></a>
+          </div>
           <div className={styles.services} aria-label="Schedule a diagnostic visit">
-            <span className={styles.servicesLabel}>Our diagnostic services</span>
+            <div className={styles.servicesHeading}>
+              <span className={styles.servicesLabel}>Our diagnostic services</span>
+              <a href="/services" className={styles.specialtyLink}>Interventional Radiology <ArrowRight size={18} aria-hidden="true" /></a>
+            </div>
             <div className={styles.pills}>
               {services.map((service) => {
-                const Icon = serviceIcons[service.id as keyof typeof serviceIcons];
                 return (
                 <ActionButton
                   key={service.id}
                   scan={service.name}
                   label={`Get an Appointment for ${service.name}`}
-                  className={styles.pill}
+                  className={`${styles.pill} ${buttonMotion.arrowMotion}`}
                 >
-                  <Icon className={styles.serviceIcon} size={24} strokeWidth={1.4} aria-hidden="true" />
-                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy (ECHO)</> : service.name}</span>
+                  <span className={styles.serviceImage}>{service.image && <Image src={service.image} alt="" fill sizes="72px" />}</span>
+                  <span>{service.id === "echo" ? <>Echocardio<wbr />graphy</> : service.id === "mammography" ? <>Mammo<wbr />graphy</> : serviceLabels[service.id] ?? service.name}</span>
                   <ArrowRight className={styles.serviceArrow} size={14} strokeWidth={1.5} aria-hidden="true" />
                 </ActionButton>
                 );
@@ -71,11 +75,6 @@ export function Hero() {
         </div>
       </div>
 
-      <div className={styles.footer}>
-        <a href="#contact"><MapPin size={14} /> Malappuram, Kerala</a>
-        <span className={styles.signature}><ScanLine size={17} /> Precision. Care. Clarity.</span>
-        <a href="#services">Explore our services <ArrowDown size={14} /></a>
-      </div>
     </section>
   );
 }
