@@ -42,12 +42,10 @@ export function Hero() {
               Book an Appointment
               <span aria-hidden="true"><ArrowRight size={19} /></span>
             </ActionButton>
-            <a data-site-button className={`${styles.explore} ${buttonMotion.arrowMotion}`} href="#services">Explore Services <ArrowRight size={21} aria-hidden="true" /></a>
           </div>
           <div className={styles.services} aria-label="Schedule a diagnostic visit">
             <div className={styles.servicesHeading}>
               <span className={styles.servicesLabel}>Our diagnostic services</span>
-              <a href="#interventional-radiology" className={styles.specialtyLink}>Interventional Radiology <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
             <div className={styles.pills}>
               {services.map((service) => {

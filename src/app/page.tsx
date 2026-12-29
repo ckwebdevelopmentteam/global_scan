@@ -8,7 +8,6 @@ import {
 import { Hero } from "@/components/hero";
 import { Header } from "@/components/header";
 import { SiteFooter } from "@/components/site-footer";
-import { BookingCta } from "@/components/booking-cta";
 import { ActionButton, SiteActions } from "@/components/site-actions";
 import { ScrollMotion } from "@/components/motion";
 import { ServiceExplorer } from "@/components/service-explorer";
@@ -135,7 +134,6 @@ export default function Home() {
 
         <LocationSection />
 
-        <BookingCta />
       </main>
       <SiteFooter />
     </SiteActions>

@@ -19,35 +19,32 @@
 .guidance p { max-width: 490px; color: #d0d5c9; font-size: 15px; line-height: 1.8; }
 
 .actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  max-width: 400px;
-  gap: 10px;
+  gap: 16px;
   margin-top: 20px;
 }
 
 .action.action {
-  --sweep-width: 100%;
-  --sweep-height: 44px;
+  --sweep-width: max-content;
+  --sweep-height: 46px;
   --sweep-radius: 8px;
-  --sweep-font-size: 12px;
+  --sweep-font-size: 14px;
   --sweep-background: #fff;
   --sweep-shadow: 4px 5px 12px #161a1566, -2px -2px 7px #41473d33;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  padding-inline: 10px;
+  gap: 10px;
+  padding-inline: 22px;
   white-space: nowrap;
   flex-shrink: 0;
   transition: transform .2s;
 }
 .action:active { transform: scale(.97); }
-.action svg { flex-shrink: 0; width: 14px; height: 14px; }
-.directions.directions { width: 100%; min-width: 0; height: 44px; gap: 5px; padding-inline: 5px; font-size: 12px; white-space: nowrap; }
-.directions svg { width: 20px; height: 20px; }
+.action svg { flex-shrink: 0; width: 16px; height: 16px; }
+.directions.directions { justify-content: center; padding-inline: 12px 18px; white-space: nowrap; }
 .action:focus-visible, .pricing:focus-visible { outline: 2px solid #e9dfc5; outline-offset: 5px; }
 .pricing { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 0 0 4px; border: 0; border-bottom: 1px solid #d8c69d50; background: transparent; color: #ded3b7; font-size: 11px; transition: color .2s; }
 .pricing:hover { color: #fffdf7; }
@@ -68,6 +65,11 @@
   .message h2 { font-size: clamp(36px, 8vw, 44px); }
   .guidance { padding-top: 0; }
   .guidance p { font-size: 14px; }
+  .actions { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); max-width: 400px; gap: 10px; }
+  .action.action { --sweep-width: 100%; --sweep-height: 44px; --sweep-font-size: 12px; gap: 6px; min-width: 0; padding-inline: 10px; }
+  .action svg { width: 14px; height: 14px; }
+  .directions.directions { width: 100%; min-width: 0; height: 44px; gap: 5px; padding-inline: 5px; font-size: 12px; }
+  .directions svg { width: 20px; height: 20px; }
 }
 
 @media (max-width: 389px) {
