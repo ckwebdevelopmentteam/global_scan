@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
-import { ChevronDown } from "lucide-react";
-import { MedicalGuidanceIcon } from "@/components/medical-guidance-icon";
+import Image from "next/image";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { PageCTA } from "@/components/inner-page";
 import { ServiceCatalogue } from "@/components/service-catalogue";
 import { Reveal } from "@/components/page-motion";
+import { ActionButton } from "@/components/site-actions";
+import { approvedDoctors } from "@/lib/content-approvals";
 import common from "@/components/inner-pages.module.css";
 import styles from "@/components/page-layouts.module.css";
+import cardEffects from "@/components/service-card-effects.module.css";
 
 export const metadata: Metadata = {
   title: "Diagnostic Services | Global Scans, Malappuram",
@@ -24,19 +26,37 @@ const questions = [
 export default function ServicesPage() {
   return (
     <>
-      <section className={`${common.wrap} ${styles.serviceLead}`}>
-        <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Services</span></nav>
-        <div className={styles.serviceLeadGrid}>
-          <Reveal>
-            <p className={styles.label}>THE SERVICE DIRECTORY</p>
-            <h1 className={styles.title}>Explore our services.<br /><span>Plan your next step.</span></h1>
-            <p className={styles.body}>Explore our diagnostic services, find the examination on your referral, and start a conversation with our team.</p>
+      <section className={styles.serviceDoctors} id="doctor-appointments" aria-labelledby="service-doctors-title">
+        <div className={common.wrap}>
+          <Reveal className={styles.serviceDoctorsHead}>
+            <div>
+              <p className={styles.serviceDoctorsLabel}>DOCTOR APPOINTMENTS</p>
+              <h1 id="service-doctors-title" className={styles.serviceDoctorsHeading}>Consult our <span>radiology specialists.</span></h1>
+            </div>
+            <p className={styles.serviceDoctorsCopy}>Choose a specialist based on your referral or clinical need and book your consultation directly.</p>
           </Reveal>
-          <Reveal className={styles.serviceNote} delay={.1}>
-            <div className={styles.serviceNoteIcon}><MedicalGuidanceIcon /></div>
-            <h2>Not sure where to begin?</h2>
-            <p>Your referring doctor guides the choice of scan. We can help with booking, preparation, and pricing.</p>
-          </Reveal>
+          <div className={styles.doctorSpotlightGrid}>
+            {approvedDoctors.map((doctor) => (
+              <article className={`${styles.doctorRowCard} ${cardEffects.card}`} key={doctor.image}>
+                <div className={styles.doctorAvatar}>
+                  <Image src={`/images/doctors/${doctor.image}-portrait.svg`} alt={doctor.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                  <span>{doctor.speciality}</span>
+                </div>
+                <div className={styles.doctorMeta}>
+                  <p data-card-text className={styles.doctorRole}>{doctor.role}</p>
+                  <h3 data-card-text>{doctor.name}</h3>
+                  <p data-card-text className={styles.doctorQual}>{doctor.qualifications}</p>
+                  <ActionButton
+                    doctor={doctor.name}
+                    label={`Book an appointment with ${doctor.name}`}
+                    className={styles.doctorBook}
+                  >
+                    Book Appointment <ArrowUpRight size={15} aria-hidden="true" />
+                  </ActionButton>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <div className={styles.directory}><Suspense fallback={<div className={common.wrap} role="status">Loading diagnostic services…</div>}><ServiceCatalogue /></Suspense></div>

@@ -4,11 +4,10 @@ import Link from "next/link";
 import { Accessibility, ArrowUpRight, Check, ChevronDown, ClipboardList, MapPin, MessagesSquare } from "lucide-react";
 import { FacilityGallery } from "@/components/facility-gallery";
 import { Reveal } from "@/components/page-motion";
-import { clinic, services } from "@/lib/clinic";
+import { clinic } from "@/lib/clinic";
 import common from "@/components/inner-pages.module.css";
 import styles from "@/components/page-layouts.module.css";
 import facility from "@/components/facility-additions.module.css";
-import cardEffects from "@/components/service-card-effects.module.css";
 
 export const metadata: Metadata = {
   title: "Our Facility | Global Scans, Malappuram",
@@ -21,15 +20,6 @@ const visitSteps = [
   ["Your examination", "Take it one step at a time", "Follow the team’s guidance during your scan. If you feel uncomfortable or need clarification, let them know."],
   ["Your next step", "Plan for your report", "Before leaving, confirm when your report is expected, how to collect it, and what to take to your referring doctor."],
 ];
-
-const facilityEquipment: Record<string, { image: string; alt: string }> = {
-  mri: { image: "/images/scanner-room.webp", alt: "MRI scanner and empty scanning bed at Global Scans" },
-  ct: { image: "/images/facility-ct-equipment.png", alt: "CT scanner with an empty patient table; edited equipment illustration" },
-  ultrasound: { image: "/images/facility-ultrasound-machine.png", alt: "Representative diagnostic ultrasound machine with a front-facing screen and probes" },
-  mammography: { image: "/images/facility-mammography-machine.png", alt: "Representative digital mammography machine with its imaging arm and compression paddle" },
-  echo: { image: "/images/facility-echo-machine.png", alt: "Representative echocardiography machine with a cardiac ultrasound display" },
-  xray: { image: "/images/xray-scan-montage.png", alt: "X-ray image montage showing skull, spine and limb views" },
-};
 
 const facilityQuestions = [
   ["Where is the centre located?", "You’ll find us on the second floor of Medimall, Valiyavaramba Road, Down Hill P.O, Malappuram, Kerala 676519. Use the directions link below to plan your journey."],
@@ -53,21 +43,6 @@ export default function FacilityPage() {
       <section className={`${common.wrap} ${styles.facilityGallery}`}>
         <Reveal className={styles.facilityGalleryIntro}><div><p className={styles.label}>TAKE A CLOSER LOOK</p><h2 className={styles.heading}>Your visit, in view.</h2></div><p className={styles.body}>Explore our reception, MRI room, and patient lounge. Select a photograph to look around.</p></Reveal>
         <FacilityGallery />
-      </section>
-      <section className={`${common.wrap} ${facility.imaging}`} id="facility-imaging" aria-labelledby="facility-imaging-title">
-        <Reveal className={facility.sectionIntro}>
-          <div><p className={facility.label}>SPACES WITH A PURPOSE</p><h2 id="facility-imaging-title">Different examinations.<br /><span>The same thoughtful care.</span></h2></div>
-          <p>Get familiar with some of the imaging services at our centre. Your referring clinician guides which examination is right for you.</p>
-        </Reveal>
-        <div className={facility.imagingGrid}>
-          {services.map((service, index) => (
-            <article className={`${facility.imagingCard} ${cardEffects.card}`} key={service.id}>
-              <div className={facility.imagingPhoto}><Image src={facilityEquipment[service.id].image} alt={facilityEquipment[service.id].alt} fill sizes="(max-width: 700px) 100vw, 33vw" /><span>{service.tag}</span></div>
-              <div className={facility.imagingCopy}><span data-card-text className={facility.number}>0{index + 1} / IMAGING AT GLOBAL SCANS</span><h3 data-card-text>{service.name}</h3><p data-card-text>{service.detail}</p><Link data-site-button data-card-action href={`/services#${service.id}`}>Explore this service <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
-            </article>
-          ))}
-        </div>
-        <p className={facility.serviceNote}>Images are representative. <Link href="/services">Explore all services <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
       </section>
       <section className={facility.journey} aria-labelledby="facility-journey-title">
         <div className={common.wrap}>

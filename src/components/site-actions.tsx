@@ -24,13 +24,14 @@ import { approvedDoctors } from "@/lib/content-approvals";
 import { Button, type ButtonVariant } from "./button";
 
 type Action = "booking" | "pricing" | "privacy" | "packages";
-type ModalState = { action: Action; scan?: string; doctor?: string } | null;
+type ModalState = { action: Action; scan?: string; doctor?: string; bookingType?: "scan" | "appointment" } | null;
 const ActionContext = createContext<(state: ModalState) => void>(() => {});
 
 export function ActionButton({
   action = "booking",
   scan,
   doctor,
+  bookingType,
   label,
   children,
   className = "button button-dark",
@@ -39,6 +40,7 @@ export function ActionButton({
   action?: Action;
   scan?: string;
   doctor?: string;
+  bookingType?: "scan" | "appointment";
   label?: string;
   children: ReactNode;
   className?: string;
@@ -51,7 +53,7 @@ export function ActionButton({
       aria-label={label}
       className={className}
       variant={variant}
-      onClick={() => open({ action, scan, doctor })}
+      onClick={() => open({ action, scan, doctor, bookingType })}
     >
       {children}
     </Button>
@@ -74,7 +76,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
     if (state) {
       setScan(state.scan ?? "");
       setDate("");
-      setBookingType(state.doctor ? "appointment" : "scan");
+      setBookingType(state.bookingType ?? (state.doctor ? "appointment" : "scan"));
       setDoctor(state.doctor ?? "");
       const now = new Date();
       setToday(
@@ -178,7 +180,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                       <div className="select-wrap">
                         <select id="booking-doctor" value={doctor} onChange={(e) => setDoctor(e.target.value)}>
                           <option value="">No preference</option>
-                          {approvedDoctors.map(({ name }) => <option key={name}>{name}</option>)}
+                          {approvedDoctors.map(({ name, speciality }) => <option key={name} value={name}>{name} — {speciality}</option>)}
                         </select>
                         <ChevronDown size={17} />
                       </div>

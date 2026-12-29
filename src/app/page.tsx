@@ -43,7 +43,7 @@ export default function Home() {
               {approvedDoctors.slice(0, 1).map((doctor) => (
                 <div className="specialist-profile" key={doctor.name}>
                   <span className="profile-role">{doctor.role}</span><h3>{doctor.name}</h3>
-                  <p>{doctor.qualifications}</p><p>{doctor.speciality}</p><p>{doctor.experience}</p>
+                  <p>{doctor.qualifications}</p><p>{doctor.speciality}</p>{doctor.experience && <p>{doctor.experience}</p>}
                 </div>
               ))}
               <a href={`mailto:${clinic.email}?subject=Meet%20our%20specialists`} className="text-link">

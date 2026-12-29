@@ -8,15 +8,25 @@
 .heading { font-size: clamp(32px,3.7vw,50px); font-weight: 500; line-height: 1.15; letter-spacing: -.045em; }
 .heading > span { color: var(--brand-brown); }
 
-/* Services: a compact directory, with the tools close to the top. */
-.serviceLead { padding: 36px 0 46px; border-bottom: 1px solid #e5e8dd; }
-.serviceLeadGrid { display: grid; grid-template-columns: 1fr 340px; gap: 90px; align-items: center; }
-.serviceLead .title { font-size: clamp(44px,4.5vw,64px); }
-.serviceLead .body { max-width: 610px; margin-top: 22px; }
-.serviceNote { padding: 27px 30px; border-radius: 18px; background: #f1f4eb; }
-.serviceNote > svg { color: #819166; margin-bottom: 19px; }
-.serviceNote h2 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; }
-.serviceNote p { color: #718063; font-size: 14px; line-height: 1.8; margin-top: 12px; }
+/* Services: doctor appointments spotlight followed by the diagnostic directory. */
+.serviceDoctors { padding-block: 44px 56px; border-bottom: 1px solid #e7e1d4; color: #231f18; }
+.serviceDoctorsHead { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; margin-bottom: 34px; }
+.serviceDoctorsLabel { font-size: 11px; line-height: 1.5; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: #768263; margin-bottom: 14px; }
+.serviceDoctorsHeading { font-size: clamp(44px, 4.5vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; color: #231f18; }
+.serviceDoctorsHeading > span { color: var(--brand-brown); }
+.serviceDoctorsCopy { color: #717863; font-size: 15px; line-height: 1.8; max-width: 44ch; }
+.doctorSpotlightGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.doctorRowCard { display: flex; flex-direction: column; border: 1px solid #e4e7dd; border-radius: 20px; overflow: hidden; background: #fff; }
+.doctorAvatar { position: relative; height: 224px; overflow: hidden; background: #eef2e8; }
+.doctorAvatar > img { object-fit: cover; object-position: center top; transition: transform .65s; }
+.doctorRowCard:is(:hover, :focus-within) .doctorAvatar > img { transform: none; }
+.doctorAvatar > span { position: absolute; top: 14px; left: 14px; max-width: calc(100% - 28px); padding: 6px 11px; border-radius: 20px; background: #ffffffed; font-size: 11px; font-weight: 500; color: #5b654c; }
+.doctorMeta { display: flex; flex-direction: column; align-items: start; padding: 22px; flex: 1; }
+.doctorRole { color: #8c764d; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.doctorMeta h3 { margin-top: 8px; color: #231f18; font-size: 21px; font-weight: 500; line-height: 1.25; letter-spacing: -.035em; }
+.doctorQual { margin-top: 10px; margin-bottom: 22px; color: #727967; font-size: 13px; line-height: 1.65; }
+.doctorBook { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: auto; padding: 11px 16px; border: 1px solid var(--brand-brown); border-radius: var(--button-radius); background: var(--brand-brown); color: #fffdf7; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .7s, border-color .7s, color .7s; }
+.doctorRowCard:is(:hover, :focus-within) .doctorBook { background: #fffdf7; border-color: #fffdf7; color: var(--brand-brown); }
 .directory :global(#all-services) { padding-top: 38px; }
 .directoryFooter { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; padding-block: 80px; }
 .directoryFooter .body { margin-top: 22px; max-width: 370px; }
@@ -155,7 +165,8 @@
 .contactGuidance p { font-size: 14px; line-height: 1.8; color: #7b856c; margin-top: 13px; }
 
 @media (max-width: 1050px) {
-  .serviceLeadGrid { gap: 40px; grid-template-columns: 1fr 300px; }
+  .doctorSpotlightGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .serviceDoctorsHead { grid-template-columns: 1fr; gap: 14px; }
   .aboutHero { gap: 45px; }
   .aboutPortrait { height: 480px; }
   .aboutChapter { grid-template-columns: 160px 1fr; gap: 25px; }
@@ -171,13 +182,10 @@
   .body { font-size: 15px; }
   .label { font-size: 10px; margin-bottom: 16px; }
   .crumb { margin-bottom: 25px; }
-  .serviceLead { padding-block: 24px 30px; }
-  .serviceLeadGrid { grid-template-columns: 1fr; gap: 26px; }
-  .serviceLead .title { font-size: 44px; }
-  .serviceNote { padding: 20px; display: grid; grid-template-columns: 27px 1fr; column-gap: 15px; }
-  .serviceNote > svg { width: 26px; margin: 0; }
-  .serviceNote h2 { font-size: 18px; }
-  .serviceNote p { grid-column: 2; font-size: 13px; margin-top: 8px; }
+  .serviceDoctors { padding-block: 32px 38px; }
+  .serviceDoctorsHeading { font-size: 40px; }
+  .doctorSpotlightGrid { grid-template-columns: 1fr; gap: 18px; }
+  .doctorAvatar { height: 240px; }
   .directory :global(#all-services) { padding-top: 30px; }
   .directoryFooter { grid-template-columns: 1fr; gap: 25px; padding-block: 45px; }
   .directoryFooter summary { font-size: 15px; }
@@ -248,10 +256,4 @@
 @media (prefers-reduced-motion: reduce) {
   .roleCard, .roleCardBottom a svg { transition: none; }
   .roleCard:hover, .roleCard:focus-within, .roleCardBottom a:hover svg { transform: none; }
-}
-
-.serviceNoteIcon { margin-bottom: 22px; }
-@media (max-width: 700px) {
-  .serviceNote { grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; align-items: start; }
-  .serviceNoteIcon { grid-row: 1 / 3; margin: 0; }
 }
