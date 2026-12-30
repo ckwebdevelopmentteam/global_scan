@@ -150,13 +150,13 @@ export function InterventionalHome() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "grid h-[38px] w-[38px] place-items-center rounded-full border transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                          "inline-flex items-center justify-center transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                           isActive
-                            ? "rotate-90 scale-[1.06] border-secondary bg-secondary text-secondary-foreground motion-reduce:rotate-0 motion-reduce:scale-100"
-                            : "border-[var(--line)] bg-[var(--accent-soft)] text-primary",
+                            ? "rotate-90 text-secondary motion-reduce:rotate-0"
+                            : "text-primary",
                         )}
                       >
-                        <Plus size={17} strokeWidth={1.8} />
+                        <Plus size={18} strokeWidth={1.8} />
                       </span>
                     </div>
 
