@@ -6,16 +6,18 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
-  Activity,
   ArrowRight,
   ArrowUpRight,
   Check,
-  Flame,
-  HeartPulse,
-  Microscope,
-  ShieldPlus,
-  Stethoscope,
 } from "lucide-react";
+import {
+  Biopsy,
+  BloodVessel,
+  Gynecology,
+  Liver,
+  Prostate,
+  Thyroid,
+} from "healthicons-react/outline";
 import { detailedProcedures, interventionalOverview, specializedProcedureCategories } from "@/lib/interventional";
 import { cn } from "@/lib/utils";
 import { ActionButton } from "./site-actions";
@@ -49,13 +51,13 @@ const areaImages: Record<string, { src: string; alt: string }> = {
   },
 };
 
-const areaIcons: Record<string, typeof HeartPulse> = {
-  vascular: HeartPulse,
-  "womens-health": ShieldPlus,
-  "non-vascular": Microscope,
-  "thermal-ablations": Flame,
-  "mens-health": Activity,
-  hepatobiliary: Stethoscope,
+const areaIcons: Record<string, typeof BloodVessel> = {
+  vascular: BloodVessel,
+  "womens-health": Gynecology,
+  "non-vascular": Biopsy,
+  "thermal-ablations": Thyroid,
+  "mens-health": Prostate,
+  hepatobiliary: Liver,
 };
 
 const procedureImages: Record<string, { src: string; alt: string }> = {
@@ -219,7 +221,7 @@ export function InterventionalPageClient() {
               >
                 {specializedProcedureCategories.map((area, index) => {
                   const isSelected = area.id === activeArea.id;
-                  const Icon = areaIcons[area.id] ?? Activity;
+                  const Icon = areaIcons[area.id] ?? BloodVessel;
                   return (
                     <button
                       key={area.id}
@@ -264,7 +266,7 @@ export function InterventionalPageClient() {
                             : "border-[var(--line)] bg-[var(--accent-soft)] text-primary group-hover:bg-primary group-hover:text-primary-foreground",
                         )}
                       >
-                        <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                        <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="relative z-10 min-w-0">
                         <span
