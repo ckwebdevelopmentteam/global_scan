@@ -1493,9 +1493,9 @@ h1 > span {
   position: absolute;
   right: 15px;
   top: 15px;
-  border: 1px solid var(--line);
+  border: 0;
   background: transparent;
-  padding: 7px;
+  padding: 6px;
   display: grid;
   place-items: center;
 }
@@ -2790,7 +2790,7 @@ h3 {
 .booking-dialog .eyebrow { font-size: 10px; letter-spacing: 1.8px; color: #927b55; }
 .booking-dialog h2 { max-width: 470px; font-size: clamp(28px, 4vw, 36px); margin-top: 10px; font-weight: 500; letter-spacing: -1.2px; }
 .booking-dialog .dialog-inner > p { margin-top: 12px; font-size: 13px; line-height: 1.65; }
-.booking-dialog .dialog-close { top: 20px; right: 20px; width: 34px; height: 34px; border-color: #e8dfd0; color: var(--brand-brown); }
+.booking-dialog .dialog-close { top: 20px; right: 20px; width: 34px; height: 34px; padding: 0; border: 0; color: var(--brand-brown); }
 .booking-dialog form { margin-top: 22px; border-top: 1px solid #e9e1d5; padding-top: 4px; }
 .booking-contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .booking-dialog label { font-size: 12px; font-weight: 500; margin-block: 16px 8px; color: #5e513e; }
