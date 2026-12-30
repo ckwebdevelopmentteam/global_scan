@@ -20,7 +20,7 @@ export function Hero() {
               alt="A healthcare professional preparing a patient’s scanning bed, viewed through the scanner"
               fill
               preload
-              unoptimized
+              sizes="(max-width: 900px) 100vw, 55vw"
             />
           </div>
           <HeroIllustrations className={styles.illustrations} />

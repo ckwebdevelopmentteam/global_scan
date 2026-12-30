@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { LayoutGroup } from "framer-motion";
+import { LayoutGroup } from "motion/react";
 import { Tab } from "@/components/ui/pricing-tab";
 
 export function TabDemo() {

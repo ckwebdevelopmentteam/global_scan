@@ -115,15 +115,10 @@ export function InterventionalHome() {
                       />
                     )}
 
-                    {imageSrc && (
+                    {imageSrc && isActive && (
                       <div
                         aria-hidden="true"
-                        className={cn(
-                          "pointer-events-none absolute inset-0 z-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                          isActive
-                            ? "scale-100 opacity-100"
-                            : "scale-[1.06] opacity-0",
-                        )}
+                        className="pointer-events-none absolute inset-0 z-0 opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
                       >
                         <Image
                           src={imageSrc}

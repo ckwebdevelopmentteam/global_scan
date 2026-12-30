@@ -49,11 +49,13 @@ const features = [
 export function Technology() {
   const [active, setActive] = useState(0);
   const [displayed, setDisplayed] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const videoFrameRef = useRef<HTMLDivElement>(null);
   const current = features[active];
   function selectFeature(index: number) {
     setActive(index);
+    setHasEntered(true);
     if ((videoRefs.current[index]?.readyState ?? 0) >= 2) setDisplayed(index);
   }
   useEffect(() => {
@@ -70,8 +72,9 @@ export function Technology() {
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (entry.isIntersecting) setHasEntered(true);
       updatePlayback();
-    }, { threshold: .1 });
+    }, { rootMargin: "250px 0px", threshold: .1 });
     updatePlayback();
     observer.observe(frame);
     preference.addEventListener("change", updatePlayback);
@@ -102,8 +105,8 @@ export function Technology() {
                 src={feature.media.src}
                 poster={feature.media.poster}
                 width={1920} height={1080}
-                autoPlay={index === active} muted loop playsInline
-                preload={index === active ? "auto" : "metadata"}
+                autoPlay={index === active && hasEntered} muted loop playsInline
+                preload={index === active && hasEntered ? "auto" : "none"}
                 aria-label={feature.media.description}
                 aria-hidden={index !== displayed}
                 data-visible={index === displayed}

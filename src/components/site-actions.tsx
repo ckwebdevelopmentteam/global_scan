@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { LayoutGroup } from "framer-motion";
+import { LayoutGroup } from "motion/react";
 import { Tab } from "@/components/ui/pricing-tab";
 import { clinic, catalogueServices as services, whatsappUrl } from "@/lib/clinic";
 import { detailedProcedures } from "@/lib/interventional";
