@@ -6,10 +6,10 @@ import { ArrowUpRight } from "lucide-react";
 import styles from "./care-experience.module.css";
 
 const steps = [
-  { title: "Book", copy: "Share your referral and preferred date. Wait for the clinic to confirm your appointment." },
-  { title: "Visit", copy: "Bring your referral and previous reports. Follow your preparation instructions." },
-  { title: "Scan", copy: "The team will explain your examination and guide you through it." },
-  { title: "Receive reports", copy: "Confirm collection arrangements, then review your report with your referring doctor." },
+  { title: "Book", copy: "Share your referral and preferred date. Our team will confirm scan or consultation availability." },
+  { title: "Visit", copy: "Bring your referral and relevant previous reports, and follow any preparation instructions." },
+  { title: "Scan or Procedure", copy: "Receive accurate imaging or minimally invasive image-guided care under specialist guidance." },
+  { title: "Reports & Follow-up", copy: "Confirm report collection and next steps for treatment planning with your referring doctor." },
 ];
 
 export function CareExperience() {
@@ -23,7 +23,7 @@ export function CareExperience() {
           <div className={styles.headline} data-reveal>
 
             <h2 id="care-experience-title">Your visit,<br /><span>simplified.</span></h2>
-            <p className={styles.description}>From scheduling your examination to receiving your reports, know what to expect at every step.</p>
+            <p className={styles.description}>From early accurate diagnosis to minimally invasive image-guided procedures, know what to expect at every step.</p>
             <ActionButton className={styles.facilityLink}>Plan your visit <span><ArrowUpRight size={19} aria-hidden="true" /></span></ActionButton>
           </div>
           <div className={styles.imageCaption}><span>OUR PATIENT LOUNGE</span><p>A thoughtful space.<br />A warmer welcome.</p></div>

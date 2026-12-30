@@ -26,7 +26,7 @@ export function Hero() {
           <HeroIllustrations className={styles.illustrations} />
           <a className={styles.careCard} href="#technology">
             <ScanLine size={19} strokeWidth={1.4} />
-            <span>Advanced technology.<br />A more human experience.</span>
+            <span>Early accurate diagnosis.<br />Minimally invasive care.</span>
             <ArrowUpRight size={16} />
           </a>
         </div>
@@ -35,7 +35,7 @@ export function Hero() {
             Advanced Diagnostics &amp; <span>Interventional Radiology</span> in Malappuram
           </h1>
           <p className={styles.description}>
-            Comprehensive diagnostic imaging and specialist radiology services, supported by experienced medical professionals.
+            Transforming healthcare through innovation — combining accurate diagnostic imaging with minimally invasive, image-guided treatments that offer safer, faster alternatives to traditional surgery.
           </p>
           <div className={styles.heroActions}>
             <ActionButton className={`${styles.book} ${buttonMotion.arrowMotion}`}>

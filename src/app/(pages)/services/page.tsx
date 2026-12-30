@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { ServiceCatalogue } from "@/components/service-catalogue";
+import { ServicePillarSwitcher } from "@/components/service-pillar-switcher";
 import { Reveal } from "@/components/page-motion";
 import { ActionButton } from "@/components/site-actions";
 import { approvedDoctors } from "@/lib/content-approvals";
@@ -11,20 +12,23 @@ import styles from "@/components/page-layouts.module.css";
 import cardEffects from "@/components/service-card-effects.module.css";
 
 export const metadata: Metadata = {
-  title: "Diagnostic Services | Global Scans, Malappuram",
-  description: "Explore MRI, CT, ultrasound, mammography, echocardiography and digital X-ray at Global Scans in Malappuram.",
+  title: "Diagnostic & Interventional Services | Global Scans, Malappuram",
+  description:
+    "Explore MRI, CT, ultrasound, mammography, echocardiography, digital X-ray, and minimally invasive Interventional Radiology procedures at Global Scans in Malappuram.",
 };
 
 const questions = [
-  ["How do I know which scan I need?", "Your referring clinician can advise which examination is appropriate. If you already have a referral, contact our team to discuss availability and booking."],
-  ["How should I prepare?", "Preparation varies by examination. Confirm instructions with our team when booking, and bring your referral and any relevant previous reports."],
-  ["How much will my scan cost?", "Contact us for the price of your specific examination and to confirm what is included before booking."],
+  ["How do I know which scan or procedure I need?", "Your referring clinician can advise which diagnostic examination or interventional consultation is appropriate. Contact our team with your referral to discuss availability and next steps."],
+  ["How are interventional radiology procedures performed?", "Most interventional procedures are performed under local and intravenous sedation using X-ray, fluoroscopy, ultrasound, MRI, or CT guidance—offering less risk, less pain, and faster recovery than open surgery."],
+  ["How should I prepare?", "Preparation varies by scan or procedure. Confirm instructions with our team when booking, and bring your referral and any relevant previous reports."],
+  ["How much will my scan or procedure cost?", "Contact us for the price of your specific examination or interventional procedure and to confirm what is included before booking."],
   ["When can I collect my report?", "Report timing depends on the examination. Our team can confirm the expected turnaround and collection process for your visit."],
 ];
 
 export default function ServicesPage() {
   return (
     <>
+      <ServicePillarSwitcher active="diagnostics" />
       <section className={styles.serviceDoctors} id="doctor-appointments" aria-labelledby="service-doctors-title">
         <div className={common.wrap}>
           <Reveal className={styles.serviceDoctorsHead}>

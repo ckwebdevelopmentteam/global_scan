@@ -36,7 +36,7 @@ export default function FacilityPage() {
         <Image src="/images/reception.webp" alt="The reception at Global Scans, Medimall" fill loading="eager" sizes="100vw" />
         <div className={styles.facilityHeroCopy}>
           <nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Facility</span></nav>
-          <Reveal><p className={styles.label}>STEP INSIDE GLOBAL SCANS</p><h1 className={styles.title}>A place for care.<br /><span>Space to feel calm.</span></h1><p className={styles.body}>Familiarise yourself with our centre before your visit. A warm welcome, considered spaces, and imaging with purpose.</p></Reveal>
+          <Reveal><p className={styles.label}>STEP INSIDE GLOBAL SCANS</p><h1 className={styles.title}>A place for care.<br /><span>Space to feel calm.</span></h1><p className={styles.body}>Familiarise yourself with our centre before your visit—equipped for both early accurate diagnostic imaging and minimally invasive image-guided procedures.</p></Reveal>
         </div>
       </section>
       <div className={`${common.wrap} ${styles.facilityStrip}`}><p><MapPin size={19} strokeWidth={1.4} />Second Floor, Medimall · Malappuram, Kerala</p><Link href="/contact" className={common.inlineLink}>Location & directions</Link></div>

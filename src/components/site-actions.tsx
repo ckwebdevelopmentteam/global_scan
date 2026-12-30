@@ -20,6 +20,7 @@ import {
 import { LayoutGroup } from "framer-motion";
 import { Tab } from "@/components/ui/pricing-tab";
 import { clinic, catalogueServices as services, whatsappUrl } from "@/lib/clinic";
+import { detailedProcedures } from "@/lib/interventional";
 import { approvedDoctors } from "@/lib/content-approvals";
 import { Button, type ButtonVariant } from "./button";
 
@@ -165,11 +166,16 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   </LayoutGroup>
                   {bookingType === "scan" ? (
                     <>
-                      <label htmlFor="booking-scan">Select a service</label>
+                      <label htmlFor="booking-scan">Select a scan or procedure</label>
                       <div className="select-wrap">
                         <select id="booking-scan" value={scan} onChange={(e) => setScan(e.target.value)} required>
-                          <option value="" disabled>Select your examination</option>
-                          {services.map((service) => <option key={service.id}>{service.name}</option>)}
+                          <option value="" disabled>Select your examination or procedure</option>
+                          <optgroup label="Diagnostic Imaging">
+                            {services.map((service) => <option key={service.id}>{service.name}</option>)}
+                          </optgroup>
+                          <optgroup label="Interventional Radiology">
+                            {detailedProcedures.map((proc) => <option key={proc.id}>{proc.name}</option>)}
+                          </optgroup>
                         </select>
                         <ChevronDown size={17} />
                       </div>

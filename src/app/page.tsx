@@ -14,6 +14,7 @@ import { Technology } from "@/components/technology";
 import { LocationSection } from "@/components/location-section";
 import { QuickActions } from "@/components/quick-actions";
 import { CareExperience } from "@/components/care-experience";
+import { InterventionalHome } from "@/components/interventional-home";
 import { Testimonials } from "@/components/testimonials";
 import { Faq1 } from "@/components/ui/faq-1";
 import { approvedDoctors } from "@/lib/content-approvals";
@@ -38,8 +39,8 @@ export default function Home() {
         <section className="section specialists-section shell" id="specialists" aria-labelledby="specialists-title">
           <div className="specialists-layout">
             <div className="specialists-copy" data-reveal>
-              <h2 id="specialists-title">Expertise behind<br /><span>every image.</span></h2>
-              <p>Meet the radiology specialists responsible for clinical interpretation and diagnostic care.</p>
+              <h2 id="specialists-title">Expertise behind<br /><span>every diagnosis &amp; treatment.</span></h2>
+              <p>Board-certified interventional and diagnostic radiologists specially trained in medical imaging and minimally invasive, image-guided procedures across specialties.</p>
               {approvedDoctors.slice(0, 1).map((doctor) => (
                 <div className="specialist-profile" key={doctor.name}>
                   <span className="profile-role">{doctor.role}</span><h3>{doctor.name}</h3>
@@ -58,6 +59,8 @@ export default function Home() {
           </div>
         </section>
 
+        <InterventionalHome />
+
         <Testimonials />
 
         <section className="referrals-band" id="referrals">
@@ -70,7 +73,7 @@ export default function Home() {
                 Supporting better<br />clinical decisions.
               </h2>
               <p>
-                Connect with our radiology team for referral coordination, examination availability and report-related assistance.
+                Our diagnostic and interventional radiology team is available to consult and manage patients needing specialized imaging or minimally invasive image-guided procedures.
               </p>
             </div>
             <a
@@ -84,8 +87,8 @@ export default function Home() {
 
         <Faq1
           id="faq"
-          title="Before your scan."
-          description="Everything starts with feeling informed. Review common questions about referrals, preparation, appointments, and reports."
+          title="Before your visit."
+          description="Everything starts with feeling informed. Review common questions about diagnostic scans, interventional procedures, preparation, and reports."
           items={faqs}
         />
 

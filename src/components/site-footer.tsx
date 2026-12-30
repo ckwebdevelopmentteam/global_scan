@@ -10,18 +10,20 @@ export function SiteFooter() {
             <div className="footer-brand">
               <Brand />
               <p>
-                Precision imaging.
-                <br />A more human experience.
+                Transforming healthcare through innovation.
+                <br />Early accurate diagnosis &amp; minimally invasive care.
               </p>
               <span>Malappuram, Kerala, India</span>
             </div>
             <nav aria-label="Services">
-              <h3>Diagnostic services</h3>
+              <h3>Diagnostic &amp; IR services</h3>
               {catalogueServices.map((s) => (
                 <a href={`/services#${s.id}`} key={s.id}>
                   {s.name}
                 </a>
               ))}
+              <a href="/interventional-radiology">Interventional Radiology</a>
+              <a href="/interventional-radiology#procedure-guides">Procedure Guides</a>
             </nav>
             <nav aria-label="Patient resources">
               <h3>For patients</h3>

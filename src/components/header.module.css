@@ -221,3 +221,213 @@
 .spacer { height: 130px; }
 @media (max-width: 999px) { .spacer { height: 98px; } }
 @media (max-width: 599px) { .spacer { height: 82px; } }
+
+/* Services navbar-width slide-down tray with 2 circular options */
+.desktopNavShell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 999px) {
+  .desktopNavShell {
+    display: none;
+  }
+}
+
+.masthead .desktopNav .navDropdownTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.masthead .desktopNav .navDropdownTrigger::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 27%;
+  bottom: 27%;
+  width: 1px;
+  background: #e9e2d8;
+}
+
+.masthead .desktopNav .navDropdownTrigger + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 27%;
+  bottom: 27%;
+  width: 1px;
+  background: #e9e2d8;
+}
+
+.masthead .desktopNav .navDropdownTrigger.active::before,
+.masthead .desktopNav .navDropdownTrigger.active + a::before {
+  display: none;
+}
+
+.masthead .desktopNav .navDropdownTrigger:hover {
+  background: #eae3d8;
+}
+
+.masthead .desktopNav .navDropdownTrigger.active,
+.masthead .desktopNav .navDropdownTrigger.active:hover {
+  color: #fff;
+  background: linear-gradient(120deg, #89631c, #74500c);
+  box-shadow: inset 0 0 0 1px #805a12;
+}
+
+@media (min-width: 1000px) and (max-width: 1399px) {
+  .masthead .desktopNav .navDropdownTrigger {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}
+
+.navDropdownTrigger svg,
+.mobileServicesTrigger svg {
+  transition: transform 0.2s ease;
+}
+
+.servicesSlideTray {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e7e0d2;
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.98);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 50px rgba(48, 45, 37, 0.14);
+  z-index: 80;
+}
+
+.circleOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border: 1px solid #ece5d7;
+  border-radius: 22px !important;
+  background: #faf8f3;
+  text-align: center;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circleOption:hover {
+  transform: translateY(-2px);
+  border-color: #674d1f;
+  background: #f5f0e5;
+  box-shadow: 0 10px 24px rgba(103, 77, 31, 0.12);
+}
+
+.circleOptionActive,
+.circleOptionActive:hover {
+  border-color: #674d1f;
+  background: #674d1f;
+  box-shadow: 0 12px 26px rgba(103, 77, 31, 0.22);
+}
+
+.circleThumb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #e5dcc9;
+  background: #efe9dc;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, transform 0.25s ease;
+}
+
+.circleOption:hover .circleThumb {
+  border-color: #674d1f;
+  transform: scale(1.05);
+}
+
+.circleOptionActive .circleThumb,
+.circleOptionActive:hover .circleThumb {
+  border-color: #e9dfc5;
+}
+
+.circleThumb img {
+  object-fit: cover;
+}
+
+.circleHeading {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #292d28;
+}
+
+.circleOptionActive .circleHeading {
+  color: #fffdf8;
+}
+
+/* Mobile services group */
+.mobileServicesGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileServicesTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px !important;
+  background: transparent;
+  font-size: inherit;
+  text-align: left;
+}
+
+.mobileServicesTrigger:hover,
+.mobileServicesTriggerActive {
+  background: #f7f6f3;
+  color: #674d1f;
+  font-weight: 500;
+}
+
+.mobileServicesCircles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px 0 10px;
+}
+
+@media (max-width: 599px) {
+  .mobileServicesCircles .circleThumb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .mobileServicesCircles .circleHeading {
+    font-size: 12.5px;
+  }
+}

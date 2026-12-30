@@ -103,12 +103,36 @@ export const services: ScanService[] = [
 export const catalogueServices = services;
 
 export const faqs = [
-  { question: "How much does my scan cost?", answer: "Charges depend on the examination on your referral. Contact our team for a quote and confirm what is included before requesting an appointment." },
-  { question: "Do I need an appointment?", answer: "Please contact the team before travelling to confirm examination availability. An online enquiry is a request; your appointment is confirmed only when the clinic responds." },
-  { question: "What documents should I bring?", answer: "Bring your referral and relevant previous reports or images. Ask the team whether anything else is needed for your examination." },
-  { question: "How should I prepare for my scan?", answer: "Preparation depends on your examination. Obtain the clinic’s instructions before your visit, including any guidance about food, fluids or medicines. Follow the instructions given for your appointment." },
-  { question: "When can I collect my report?", answer: "Report timing varies by examination. The team will confirm the expected collection time for your visit." },
-  { question: "How can I access my reports?", answer: "Contact the clinic to confirm how your report will be provided or collected. This website does not provide access to patient reports." },
+  {
+    question: "What is Interventional Radiology?",
+    answer:
+      "Interventional Radiology is a medical subspecialty where board-certified interventional radiologists treat vascular and non-vascular conditions using minimally invasive, image-guided procedures (X-ray, fluoroscopy, ultrasound, MRI, and CT) instead of open surgery—offering less risk, less pain, and faster recovery.",
+  },
+  {
+    question: "Are interventional procedures painful or do they require major surgery?",
+    answer:
+      "Most interventional radiology procedures—such as Guided FNAC/Biopsy, Thyroid Nodule Ablation, VABB, EVLA & Venous Glue, UFE, and PAE—are performed through tiny incisions or needle access under local and intravenous sedation, often as outpatient or short-recovery procedures.",
+  },
+  {
+    question: "How much does my scan or procedure cost?",
+    answer:
+      "Charges depend on the diagnostic examination or interventional procedure on your referral. Contact our team for a quote and confirm what is included before requesting an appointment.",
+  },
+  {
+    question: "Do I need an appointment?",
+    answer:
+      "Please contact our team before travelling to confirm examination or specialist consultation availability. An online enquiry is a request; your appointment is confirmed only when the clinic responds.",
+  },
+  {
+    question: "What documents should I bring and how should I prepare?",
+    answer:
+      "Bring your doctor’s referral and any relevant previous scan images or reports. Preparation depends on your examination or procedure—confirm specific instructions on food, fluids, or medicines with our team before your visit.",
+  },
+  {
+    question: "When and how can I collect my report?",
+    answer:
+      "Report timing varies by examination, and our team will confirm the expected collection time and process for your visit. This website does not provide online access to patient reports.",
+  },
 ];
 
 export function whatsappUrl(scan = "Not sure — please guide me", date = "", doctor = "", details?: { name: string; phone: string; type: string; time: string }) {

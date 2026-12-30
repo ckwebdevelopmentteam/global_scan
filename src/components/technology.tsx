@@ -17,15 +17,15 @@ const mriMedia = {
 
 const features = [
   {
-    id: "imaging", label: "Imaging Technology", subtitle: "MRI and CT capabilities", Icon: ImagingDetailIcon,
-    x: "51%", y: "44%", title: "Imaging systems for your examination.",
-    copy: "The clinic lists 1.5 Tesla MRI and 128-slice CT alongside ultrasound, mammography and digital X-ray. Confirm the examination on your referral with the team.",
+    id: "imaging", label: "Imaging Technology", subtitle: "Early accurate diagnosis", Icon: ImagingDetailIcon,
+    x: "51%", y: "44%", title: "Early accurate diagnosis with advanced systems.",
+    copy: "Equipped with 1.5 Tesla MRI and 128-slice CT alongside ultrasound, mammography, echocardiography, and digital X-ray for reliable diagnostic clarity.",
     media: mriMedia,
   },
   {
-    id: "comfort", label: "Interventional Radiology", subtitle: "Discuss an image-guided procedure", Icon: HeartHandshake,
-    x: "28%", y: "73%", title: "Discuss your referral.",
-    copy: "Contact the radiology team about currently available image-guided procedures, consultation requirements and the next step for your referral.",
+    id: "comfort", label: "Interventional Radiology", subtitle: "Minimally invasive, non-surgical care", Icon: HeartHandshake,
+    x: "28%", y: "73%", title: "Safer, faster alternatives to surgery.",
+    copy: "Board-certified interventional radiologists treat vascular and non-vascular conditions under X-ray, fluoroscopy, ultrasound, MRI, and CT guidance—with less risk, less pain, and faster recovery.",
     media: {
       src: "/videos/patient-comfort-ultrasound.mp4",
       poster: "/videos/patient-comfort-ultrasound-poster.webp",
@@ -34,9 +34,9 @@ const features = [
     },
   },
   {
-    id: "guidance", label: "Patient Facilities", subtitle: "Plan your visit to Medimall", Icon: MessagesSquare,
-    x: "74%", y: "27%", title: "Know the space before you arrive.",
-    copy: "Our reception and patient lounge are on the second floor of Medimall. Contact the team before travelling if you need assistance reaching the centre.",
+    id: "guidance", label: "Patient Facilities", subtitle: "Second Floor, Medimall · Malappuram", Icon: MessagesSquare,
+    x: "74%", y: "27%", title: "Expert care across the Malabar region.",
+    copy: "From our centre on Valiyavaramba Road in Malappuram, our experienced team delivers cutting-edge diagnostic and interventional care with compassion, precision, and excellence.",
     media: {
       src: "/videos/expert-guidance.mp4",
       poster: "/videos/expert-guidance-poster.webp",

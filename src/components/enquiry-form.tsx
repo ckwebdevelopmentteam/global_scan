@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import { clinic, catalogueServices as services } from "@/lib/clinic";
+import { detailedProcedures } from "@/lib/interventional";
 import { careerRoles } from "@/lib/careers";
 import styles from "./inner-pages.module.css";
 import application from "./career-application.module.css";
@@ -24,7 +25,7 @@ export function EnquiryForm({ careers = false }: { careers?: boolean }) {
       <div className={styles.formFields}>
         <label className={styles.field} htmlFor="enquiry-name">Your name<input id="enquiry-name" name="name" autoComplete="name" required maxLength={100} placeholder="Full name" /></label>
         <label className={styles.field} htmlFor="enquiry-email">Email address<input id="enquiry-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
-        <label className={styles.field} htmlFor="enquiry-interest">{careers ? "Desired role" : "I’m enquiring about"}<span className={styles.selectWrap}><select id="enquiry-interest" name="interest" required defaultValue=""><option value="" disabled>Select an option</option>{(careers ? [...careerRoles.map((role) => role.title), "Other opportunities"] : ["General enquiry", ...services.map((s) => s.name), "Visiting the centre", "Referral coordination"]).map((item) => <option key={item}>{item}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></span></label>
+        <label className={styles.field} htmlFor="enquiry-interest">{careers ? "Desired role" : "I’m enquiring about"}<span className={styles.selectWrap}><select id="enquiry-interest" name="interest" required defaultValue=""><option value="" disabled>Select an option</option>{(careers ? [...careerRoles.map((role) => role.title), "Other opportunities"] : ["General enquiry", ...services.map((s) => s.name), ...detailedProcedures.map((p) => p.name), "Interventional Radiology consultation", "Visiting the centre", "Referral coordination"]).map((item) => <option key={item}>{item}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></span></label>
         <label className={styles.field} htmlFor="enquiry-message">{careers ? "A little about you" : "Your message"}<textarea id="enquiry-message" name="message" required maxLength={2000} placeholder={careers ? "Your experience, qualifications, and interests…" : "Tell us how we can help…"} /></label>
         <p className={styles.formNote}>{careers ? "This opens a draft in your email app. Attach your CV there and send when you’re ready." : "This opens a draft in your email app. Please leave medical reports and sensitive health information out of this enquiry."}</p>
         <button className={styles.primary} type="submit"><Mail size={17} />Email Us</button>
