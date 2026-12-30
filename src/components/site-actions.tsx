@@ -11,7 +11,6 @@ import {
 import {
   Check,
   CalendarDays,
-  ChevronDown,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -19,6 +18,7 @@ import {
 } from "lucide-react";
 import { LayoutGroup } from "motion/react";
 import { Tab } from "@/components/ui/pricing-tab";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { clinic, catalogueServices as services, whatsappUrl } from "@/lib/clinic";
 import { detailedProcedures } from "@/lib/interventional";
 import { approvedDoctors } from "@/lib/content-approvals";
@@ -167,29 +167,53 @@ export function SiteActions({ children }: { children: ReactNode }) {
                   {bookingType === "scan" ? (
                     <>
                       <label htmlFor="booking-scan">Select a scan or procedure</label>
-                      <div className="select-wrap">
-                        <select id="booking-scan" value={scan} onChange={(e) => setScan(e.target.value)} required>
-                          <option value="" disabled>Select your examination or procedure</option>
-                          <optgroup label="Diagnostic Imaging">
-                            {services.map((service) => <option key={service.id}>{service.name}</option>)}
-                          </optgroup>
-                          <optgroup label="Interventional Radiology">
-                            {detailedProcedures.map((proc) => <option key={proc.id}>{proc.name}</option>)}
-                          </optgroup>
-                        </select>
-                        <ChevronDown size={17} />
-                      </div>
+                      <CustomSelect
+                        id="booking-scan"
+                        value={scan}
+                        onChange={setScan}
+                        placeholder="Select your examination or procedure"
+                        searchable
+                        searchPlaceholder="Search scan or procedure..."
+                        required
+                        groups={[
+                          {
+                            label: "Diagnostic Imaging",
+                            options: services.map((service) => ({
+                              value: service.name,
+                              label: service.name,
+                            })),
+                          },
+                          {
+                            label: "Interventional Radiology",
+                            options: detailedProcedures.map((proc) => ({
+                              value: proc.name,
+                              label: proc.name,
+                            })),
+                          },
+                        ]}
+                      />
                     </>
                   ) : (
                     <>
                       <label htmlFor="booking-doctor">Doctor preference</label>
-                      <div className="select-wrap">
-                        <select id="booking-doctor" value={doctor} onChange={(e) => setDoctor(e.target.value)}>
-                          <option value="">No preference</option>
-                          {approvedDoctors.map(({ name, speciality }) => <option key={name} value={name}>{name} — {speciality}</option>)}
-                        </select>
-                        <ChevronDown size={17} />
-                      </div>
+                      <CustomSelect
+                        id="booking-doctor"
+                        value={doctor}
+                        onChange={setDoctor}
+                        placeholder="No preference"
+                        groups={[
+                          {
+                            options: [
+                              { value: "", label: "No preference" },
+                              ...approvedDoctors.map(({ name, speciality }) => ({
+                                value: name,
+                                label: name,
+                                description: speciality,
+                              })),
+                            ],
+                          },
+                        ]}
+                      />
                     </>
                   )}
                   <div className="booking-schedule">
@@ -199,18 +223,24 @@ export function SiteActions({ children }: { children: ReactNode }) {
                     </div>
                     <div>
                       <label htmlFor="booking-time">Preferred time</label>
-                      <div className="select-wrap">
-                        <select id="booking-time" name="time" defaultValue="" required>
-                          <option value="" disabled>Select a time</option>
-                          {Array.from({ length: 48 }, (_, index) => {
-                            const hour = Math.floor(index / 2);
-                            const minute = index % 2 === 0 ? "00" : "30";
-                            const time = `${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}`;
-                            return <option key={time} value={time}>{time}</option>;
-                          })}
-                        </select>
-                        <ChevronDown size={17} />
-                      </div>
+                      <CustomSelect
+                        id="booking-time"
+                        name="time"
+                        defaultValue=""
+                        placeholder="Select a time"
+                        placement="top"
+                        required
+                        groups={[
+                          {
+                            options: Array.from({ length: 48 }, (_, index) => {
+                              const hour = Math.floor(index / 2);
+                              const minute = index % 2 === 0 ? "00" : "30";
+                              const time = `${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}`;
+                              return { value: time, label: time };
+                            }),
+                          },
+                        ]}
+                      />
                     </div>
                   </div>
                   <p id="booking-hours" className="form-note" role="status">
