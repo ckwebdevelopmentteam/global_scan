@@ -19,8 +19,8 @@ const serviceOptions = [
   },
   {
     label: "Interventional Radiology",
-    image: "/images/ir-vascular.jpg",
-    alt: "Minimally invasive interventional radiology suite",
+    image: "/images/ir-vabb-clinical.jpg",
+    alt: "Interventional radiologist performing an ultrasound-guided procedure",
     href: "/interventional-radiology",
   },
 ];

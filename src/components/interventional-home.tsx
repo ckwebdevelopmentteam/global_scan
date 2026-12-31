@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const procedureMedia: Record<string, string> = {
   "Guided FNAC / Biopsy": "/images/ir-guided-biopsy.jpg",
   "Thyroid Nodule Ablation": "/images/ir-thermal-ablations.jpg",
-  "Vacuum-Assisted Breast Biopsy (VABB)": "/images/ir-vabb.jpg",
+  "Vacuum-Assisted Breast Biopsy (VABB)": "/images/clinic.webp",
   "Varicose Vein EVLA & Glue Treatment": "/images/ir-vascular.jpg",
   "Uterine Fibroid Embolization (UFE)": "/images/ir-womens-health.jpg",
   "Prostatic Artery Embolization (PAE)": "/images/ir-mens-health.jpg",

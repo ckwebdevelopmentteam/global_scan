@@ -151,10 +151,12 @@ export function CustomSelect({
         <span
           className={cn(
             "min-w-0 flex-1 truncate",
-            selectedOption ? "!text-[var(--ink)] font-medium" : "!text-[#a29a8e]",
+            selectedOption || currentValue
+              ? "!text-[var(--ink)] font-medium"
+              : "!text-[#a29a8e]",
           )}
         >
-          {selectedOption ? selectedOption.label : placeholder}
+          {selectedOption?.label || currentValue || placeholder}
         </span>
         <ChevronDown
           size={17}

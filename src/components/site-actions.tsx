@@ -20,9 +20,21 @@ import { LayoutGroup } from "motion/react";
 import { Tab } from "@/components/ui/pricing-tab";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { clinic, catalogueServices as services, whatsappUrl } from "@/lib/clinic";
-import { detailedProcedures } from "@/lib/interventional";
+import {
+  detailedProcedures,
+  interventionalServiceAreas,
+} from "@/lib/interventional";
 import { approvedDoctors } from "@/lib/content-approvals";
 import { Button, type ButtonVariant } from "./button";
+
+const irProcedureOptions = Array.from(
+  new Set([
+    ...detailedProcedures.map((proc) => proc.name),
+    ...interventionalServiceAreas.flatMap((area) =>
+      area.procedures.map((proc) => proc.name),
+    ),
+  ]),
+).map((name) => ({ value: name, label: name }));
 
 type Action = "booking" | "pricing" | "privacy" | "packages";
 type ModalState = { action: Action; scan?: string; doctor?: string; bookingType?: "scan" | "appointment" } | null;
@@ -185,10 +197,7 @@ export function SiteActions({ children }: { children: ReactNode }) {
                           },
                           {
                             label: "Interventional Radiology",
-                            options: detailedProcedures.map((proc) => ({
-                              value: proc.name,
-                              label: proc.name,
-                            })),
+                            options: irProcedureOptions,
                           },
                         ]}
                       />

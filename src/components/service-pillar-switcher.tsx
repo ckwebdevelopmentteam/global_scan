@@ -23,8 +23,8 @@ const pillars = [
     title: "Interventional Radiology",
     description:
       "Image-guided FNAC/Biopsy, Thyroid Ablation, VABB, EVLA & Glue, UFE & PAE.",
-    image: "/images/clinic.webp",
-    alt: "Interventional radiology team performing an image-guided procedure",
+    image: "/images/ir-vabb-clinical.jpg",
+    alt: "Interventional radiologist performing an ultrasound-guided procedure",
   },
 ];
 
