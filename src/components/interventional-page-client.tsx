@@ -198,7 +198,7 @@ export function InterventionalPageClient() {
         onMouseLeave={() => setHeroPaused(false)}
         onFocusCapture={() => setHeroPaused(true)}
         onBlurCapture={() => setHeroPaused(false)}
-        className="border-b border-[var(--line)] bg-gradient-to-b from-white via-background to-[var(--paper)] py-7 pb-12 sm:py-9 sm:pb-16"
+        className="hidden border-b border-[var(--line)] bg-gradient-to-b from-white via-background to-[var(--paper)] py-7 pb-12 sm:block sm:py-9 sm:pb-16"
       >
         <div className="mx-auto w-[min(1320px,calc(100%-32px))] sm:w-[min(1320px,calc(100%-48px))] lg:w-[min(1320px,calc(100%-96px))]">
           <nav

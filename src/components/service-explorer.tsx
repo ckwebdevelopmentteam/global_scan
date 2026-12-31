@@ -60,6 +60,19 @@ export function ServiceExplorer() {
   function openArea(areaId: string) {
     router.push(`/interventional-radiology?area=${areaId}`);
   }
+  function handleNodeClick(index: number, areaId: string) {
+    const isMobileOrTouch =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(max-width: 1050px)").matches ||
+        window.matchMedia("(hover: none)").matches);
+
+    if (isMobileOrTouch) {
+      previewArea(index);
+      return;
+    }
+
+    openArea(areaId);
+  }
   return (
     <section className={styles.section} id="services" aria-labelledby="services-title">
       <div className={styles.heading}>
@@ -89,7 +102,7 @@ export function ServiceExplorer() {
                   aria-controls="service-detail-panel"
                   onMouseEnter={() => previewArea(index)}
                   onFocus={() => previewArea(index)}
-                  onClick={() => openArea(area.id)}
+                  onClick={() => handleNodeClick(index, area.id)}
                   className={`${styles.service} ${cardEffects.card} ${selectedIndex === index ? styles.selected : ""}`}
                 >
                   <span className={styles.icon}><ServiceMedicalIcon service={area.id} /></span>
