@@ -1,8 +1,14 @@
 .hero { display: grid; grid-template-columns: 1.35fr .85fr; gap: 75px; align-items: center; padding-block: 35px 75px; }
-.eyebrow { color: #8b754e; font-size: 11px; font-weight: 600; line-height: 1.6; letter-spacing: .14em; margin-bottom: 20px; }
-.hero h1 { max-width: 19ch; font-size: clamp(38px, 4.4vw, 64px); font-weight: 450; line-height: 1.09; letter-spacing: -.055em; }
-.hero h1 span { color: var(--brand-brown); }
-.heroDescription { margin-top: 27px; max-width: 55ch; color: #7a705f; font-size: 15px; line-height: 1.85; }
+.eyebrow { color: #8b754e; font-size: 11px; font-weight: 600; line-height: 1.6; letter-spacing: .12em; margin-bottom: 16px; }
+.hero h1 { max-width: 18ch; font-size: clamp(34px, 3.3vw, 52px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: #1f201d; }
+.hero h1 span {
+  font-weight: 600;
+  background: linear-gradient(120deg, #674d1f 0%, #9b6f1e 55%, #674d1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.heroDescription { margin-top: 22px; max-width: 56ch; padding-left: 16px; border-left: 2px solid #dfd0b4; color: #4b4942; font-size: 16px; line-height: 1.65; }
 .heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 29px; }
 .heroActions > span { color: #96876d; font-size: 11px; }
 .heroVisual { position: relative; padding: 0; }
@@ -14,7 +20,7 @@
 .heroCaption p { margin-top: 7px; color: #82765f; font-size: 11px; line-height: 1.65; }
 .section { padding-block: 70px; background: #f8f5ee; border-block: 1px solid #eae3d5; }
 .intro { display: grid; grid-template-columns: 1.3fr .8fr; align-items: end; gap: 70px; margin-bottom: 38px; }
-.intro h2 { font-size: clamp(32px, 3.5vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.045em; }
+.intro h2 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
 .intro h2 span { color: var(--brand-brown); }
 .intro > p { color: #7a705f; font-size: 15px; line-height: 1.85; max-width: 42ch; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }

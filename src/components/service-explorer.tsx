@@ -64,7 +64,7 @@ export function ServiceExplorer() {
     <section className={styles.section} id="services" aria-labelledby="services-title">
       <div className={styles.heading}>
         <div>
-        <h2 id="services-title">Targeted care across<br /><span>six clinical areas.</span></h2></div>
+        <h2 id="services-title">Interventional Radiology<br /><span>across six clinical areas.</span></h2></div>
         <p>Explore our specialized interventional radiology procedures and image-guided treatments.</p>
       </div>
       <div className={styles.explorer}>

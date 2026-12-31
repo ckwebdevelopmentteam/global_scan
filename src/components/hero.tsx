@@ -31,8 +31,14 @@ export function Hero() {
           </a>
         </div>
         <div className={styles.copy}>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            ADVANCED IMAGING &amp; INTERVENTIONAL CARE
+          </p>
           <h1 id="hero-title">
-            Advanced Diagnostics &amp; <span>Interventional Radiology</span> in Malappuram
+            The First Complete{" "}
+            <span>Diagnostic &amp; Interventional Radiology</span>{" "}
+            Centre in Malappuram
           </h1>
           <p className={styles.description}>
             Transforming healthcare through innovation — combining accurate diagnostic imaging with minimally invasive, image-guided treatments that offer safer, faster alternatives to traditional surgery.
