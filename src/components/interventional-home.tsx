@@ -98,7 +98,7 @@ export function InterventionalHome() {
                       zIndex: index + 1,
                     }}
                     className={cn(
-                      "relative isolate flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-background p-5 no-underline! shadow-[0_-4px_18px_rgba(48,45,37,0.06),0_10px_24px_rgba(48,45,37,0.08)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:sticky sm:min-h-[260px] sm:rounded-3xl sm:p-[26px] md:static! md:z-auto! md:shadow-[0_2px_4px_#343c2a12,0_5px_15px_#343c2a18] lg:min-h-[278px] motion-reduce:transition-none",
+                      "relative isolate flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-background p-5 no-underline! shadow-[0_-4px_18px_rgba(48,45,37,0.06),0_10px_24px_rgba(48,45,37,0.08)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:sticky sm:min-h-[260px] sm:rounded-3xl sm:p-[26px] md:relative! md:top-auto! md:z-auto! md:shadow-[0_2px_4px_#343c2a12,0_5px_15px_#343c2a18] lg:min-h-[278px] motion-reduce:transition-none",
                       "hover:border-primary hover:shadow-[0_18px_40px_rgba(103,77,31,0.22)] focus-visible:border-primary focus-visible:shadow-[0_18px_40px_rgba(103,77,31,0.22)] md:hover:-translate-y-1.5 md:focus-visible:-translate-y-1.5 motion-reduce:hover:translate-y-0",
                     )}
                   >
